@@ -3,180 +3,224 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Magil Tour | San Andrés</title>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>Magil Tour San Andrés | Catálogo y Autocotizador</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
             --azul-profundo: #004e89;
             --azul-caribe: #00a8e8;
-            --amarillo-boton: #ffbe0b;
+            --amarillo: #ffbe0b;
             --blanco: #ffffff;
-            --texto-oscuro: #1d3557;
+            --texto: #1d3557;
+            --gris: #f4f8fb;
+            --verde: #16a34a;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { font-family: 'Montserrat', sans-serif; color: var(--texto-oscuro); background-color: #f8f9fa; overflow-x: hidden; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--texto); background: #f8fafc; overflow-x: hidden; }
         h1, h2, h3 { text-transform: uppercase; }
-        .cursiva { font-family: 'Caveat', cursive; text-transform: none; color: var(--azul-caribe); font-size: 2.5rem; display: block; margin-bottom: -10px; }
+        .cursiva { font-family: 'Caveat', cursive; text-transform: none; color: var(--azul-caribe); font-size: 2.4rem; display: block; margin-bottom: -8px; }
 
         .btn {
-            background-color: var(--amarillo-boton); color: #000; font-weight: 900;
-            padding: 15px 30px; border: none; border-radius: 50px; cursor: pointer;
-            text-transform: uppercase; font-size: 1rem; transition: all 0.3s ease;
-            text-decoration: none; display: inline-block; box-shadow: 0 4px 15px rgba(255, 190, 11, 0.4);
+            background: var(--amarillo); color: #000; font-weight: 900;
+            padding: 13px 26px; border: none; border-radius: 50px; cursor: pointer;
+            text-transform: uppercase; font-size: 0.9rem; transition: all 0.25s ease;
+            text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            box-shadow: 0 4px 14px rgba(255, 190, 11, 0.35);
         }
-        .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(255, 190, 11, 0.6); }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 190, 11, 0.55); }
+        .btn-outline {
+            background: transparent; color: var(--azul-profundo); border: 2px solid var(--azul-profundo);
+            box-shadow: none; padding: 10px 18px; font-size: 0.82rem;
+        }
+        .btn-outline:hover { background: var(--azul-profundo); color: #fff; box-shadow: none; }
+        .btn-sm { padding: 9px 16px; font-size: 0.8rem; }
 
+        /* NAV */
         nav {
-            position: fixed; top: 0; width: 100%; padding: 18px 5%;
+            position: fixed; top: 0; width: 100%; padding: 14px 5%;
             display: flex; justify-content: space-between; align-items: center;
-            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
-            z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px);
+            z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,0.08);
         }
-        .logo { font-size: 1.8rem; font-weight: 900; color: var(--azul-profundo); }
+        .logo { font-size: 1.6rem; font-weight: 900; color: var(--azul-profundo); }
         .logo span { color: var(--azul-caribe); }
+        .nav-actions { display: flex; gap: 10px; align-items: center; }
 
         /* HERO */
         .hero {
-            min-height: 100vh; position: relative; padding: 110px 20px 60px;
+            min-height: 92vh; position: relative; padding: 110px 20px 60px;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
             text-align: center; color: var(--blanco); overflow: hidden;
         }
         .hero video {
-            position: absolute; top: 50%; left: 50%;
-            min-width: 100%; min-height: 100%;
-            width: auto; height: auto; z-index: -2;
-            transform: translate(-50%, -50%); object-fit: cover;
+            position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%;
+            width: auto; height: auto; z-index: -2; transform: translate(-50%, -50%); object-fit: cover;
         }
         .hero-overlay {
             position: absolute; inset: 0;
-            background: linear-gradient(rgba(0, 78, 137, 0.6), rgba(0, 168, 232, 0.4));
-            z-index: -1;
+            background: linear-gradient(rgba(0, 78, 137, 0.65), rgba(0, 168, 232, 0.45)); z-index: -1;
         }
-        .hero h1 { font-size: 4.5rem; font-weight: 900; line-height: 1; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
-        .hero .cursiva { color: var(--blanco); font-size: 3.5rem; margin-bottom: 10px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero h1 { font-size: 4rem; font-weight: 900; line-height: 1.02; text-shadow: 2px 2px 12px rgba(0,0,0,0.5); }
+        .hero .cursiva { color: #fff; font-size: 3.1rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero p { max-width: 680px; margin: 18px auto 28px; font-size: 1.05rem; opacity: 0.95; }
+        .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
 
-        .booking-widget {
-            background: var(--blanco); padding: 15px; border-radius: 50px;
-            display: flex; gap: 15px; margin-top: 40px; align-items: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2); flex-wrap: wrap; justify-content: center;
+        /* SECCIONES */
+        .section { padding: 75px 5%; max-width: 1220px; margin: auto; }
+        .section-title { text-align: center; font-size: 2.2rem; color: var(--azul-profundo); margin-bottom: 10px; }
+        .section-sub { text-align: center; color: #5b6d82; max-width: 680px; margin: 0 auto 36px; font-size: 0.95rem; }
+
+        /* FILTROS DE CATÁLOGO */
+        .filter-tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+        .tab-btn {
+            padding: 10px 20px; border-radius: 30px; border: 2px solid #d7e6f2;
+            background: #fff; color: var(--azul-profundo); font-weight: 700; cursor: pointer;
+            font-family: inherit; font-size: 0.88rem; transition: all 0.2s;
         }
-        .booking-widget select, .booking-widget input {
-            padding: 12px 20px; border: 1px solid #ddd; border-radius: 30px;
-            font-family: inherit; font-size: 1rem; outline: none; color: var(--texto-oscuro);
+        .tab-btn.active, .tab-btn:hover { background: var(--azul-profundo); color: #fff; border-color: var(--azul-profundo); }
+
+        /* TARJETAS DETALLADAS DEL CATÁLOGO */
+        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; }
+        .tour-card {
+            background: #fff; border-radius: 20px; padding: 22px;
+            box-shadow: 0 8px 25px rgba(0, 78, 137, 0.08); border: 1px solid #e6f2fa;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: transform 0.25s;
+        }
+        .tour-card:hover { transform: translateY(-4px); }
+        .tour-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+        .tour-cat {
+            font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+            background: #e8f6fd; color: var(--azul-profundo); padding: 4px 10px; border-radius: 20px;
+        }
+        .tour-price-badge {
+            font-size: 0.9rem; font-weight: 900; background: #fff3c4; color: #7a5200;
+            padding: 5px 12px; border-radius: 12px; white-space: nowrap;
+        }
+        .tour-card h3 { font-size: 1.18rem; color: var(--azul-profundo); margin-bottom: 8px; }
+        .tour-meta { font-size: 0.82rem; color: #475569; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+        .tour-meta span { display: inline-flex; align-items: center; gap: 5px; }
+        .tour-desc { font-size: 0.88rem; color: #334155; line-height: 1.45; margin-bottom: 14px; }
+
+        .tour-details {
+            background: var(--gris); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px;
+            font-size: 0.82rem; line-height: 1.5;
+        }
+        .tour-details summary {
+            font-weight: 800; color: var(--azul-profundo); cursor: pointer; list-style: none;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .tour-details summary::after { content: '+'; font-size: 1.1rem; font-weight: 900; }
+        .tour-details[open] summary::after { content: '−'; }
+        .tour-details ul { margin: 8px 0 6px 16px; }
+        .tour-details .detail-label { font-weight: 800; color: var(--azul-profundo); margin-top: 8px; display: block; }
+        .tour-details .warn { color: #b45309; font-weight: 600; }
+
+        .tour-footer { display: flex; gap: 10px; margin-top: auto; }
+        .tour-footer .btn { flex: 1; }
+
+        /* AUTOCOTIZADOR */
+        .quoter-wrapper {
+            background: linear-gradient(135deg, #004e89 0%, #0077b6 100%);
+            color: #fff; border-radius: 28px; padding: 36px;
+            box-shadow: 0 18px 45px rgba(0, 78, 137, 0.22);
+        }
+        .quoter-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: start; }
+        .quoter-box {
+            background: #fff; color: var(--texto); border-radius: 20px; padding: 24px;
+        }
+        .quoter-box h3 { color: var(--azul-profundo); font-size: 1.15rem; margin-bottom: 14px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 800; margin-bottom: 5px; color: var(--azul-profundo); }
+        .form-group input, .form-group select {
+            width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 12px;
+            font-family: inherit; font-size: 0.92rem; color: var(--texto); outline: none;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--azul-caribe); }
+
+        .service-picker {
+            max-height: 290px; overflow-y: auto; border: 1.5px solid #e2e8f0; border-radius: 14px;
+            padding: 10px; background: #f8fafc;
+        }
+        .pick-item {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            padding: 10px; border-bottom: 1px dashed #cbd5e1; font-size: 0.86rem;
+        }
+        .pick-item:last-child { border-bottom: none; }
+        .pick-item label { display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; font-weight: 700; }
+        .pick-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--azul-profundo); }
+        .pick-price { font-weight: 800; color: var(--azul-profundo); font-size: 0.82rem; white-space: nowrap; }
+
+        /* RESUMEN COTIZACIÓN */
+        .summary-list { list-style: none; margin: 12px 0 18px; }
+        .summary-list li {
+            display: flex; justify-content: space-between; gap: 10px; padding: 9px 0;
+            border-bottom: 1px dashed #dbeafe; font-size: 0.88rem;
+        }
+        .summary-total {
+            background: #e8f6fd; border: 2px solid var(--azul-caribe); border-radius: 16px;
+            padding: 16px; display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 14px;
+        }
+        .summary-total span { font-weight: 800; color: var(--azul-profundo); }
+        .summary-total strong { font-size: 1.45rem; color: var(--azul-profundo); font-weight: 900; }
+        .rule-note {
+            font-size: 0.78rem; color: #475569; background: #fffbeb; border-left: 4px solid var(--amarillo);
+            padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; line-height: 1.45;
         }
 
-        /* BENTO GRID */
-        .tours-section { padding: 80px 5%; max-width: 1200px; margin: auto; }
-        .section-title { text-align: center; font-size: 2.5rem; color: var(--azul-profundo); margin-bottom: 40px; }
-
-        .bento-grid {
-            display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 20px;
-        }
-        .bento-item {
-            position: relative; border-radius: 20px; overflow: hidden;
-            background-size: cover; background-position: center;
-            display: flex; flex-direction: column; justify-content: flex-end; padding: 20px;
-            color: var(--blanco); transition: transform 0.3s; text-decoration: none;
-            cursor: pointer; border: none; text-align: left; font-family: inherit;
-        }
-        .bento-item::before {
-            content: ''; position: absolute; inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.82), transparent 65%); z-index: 1;
-        }
-        .bento-item:hover { transform: scale(1.02); }
-        .bento-content { position: relative; z-index: 2; }
-        .bento-content h3 { font-size: 1.4rem; margin-bottom: 5px; }
-        .bento-content p { font-size: 0.9rem; opacity: 0.92; }
-
-        .item-1 { grid-column: span 2; grid-row: span 2; background-image: url('POST%201.png'); }
-        .item-2 { grid-column: span 2; background-image: url('POST%202.png'); }
-        .item-3 { grid-column: span 1; background-image: url('POST%203.png'); }
-        .item-4 { grid-column: span 1; background-image: url('PHOTO-2026-09-07-10-47-22.jpg'); }
-
-        .price-tag {
-            background: var(--amarillo-boton); color: #000; padding: 6px 12px;
-            border-radius: 10px; font-weight: 800; font-size: 0.85rem;
-            display: inline-block; margin-top: 10px;
-        }
-
-        /* GALERÍA AUTOMÁTICA DESDE GOOGLE DRIVE */
-        .drive-gallery { background-color: var(--blanco); padding: 80px 5%; text-align: center; }
+        /* GALERÍA GOOGLE DRIVE */
+        .drive-gallery { background: #fff; padding: 75px 5%; text-align: center; }
         .drive-frame-wrapper {
             max-width: 1200px; margin: 0 auto; border-radius: 20px; overflow: hidden;
             box-shadow: 0 10px 30px rgba(0, 78, 137, 0.12); border: 2px solid #e6f2fa;
-            background: #fff;
         }
-        .drive-frame-wrapper iframe {
-            width: 100%; height: 600px; border: 0; display: block;
-        }
+        .drive-frame-wrapper iframe { width: 100%; height: 560px; border: 0; display: block; }
 
         /* CÓMO PAGAR */
-        .how-to-book { background-color: var(--azul-profundo); color: var(--blanco); padding: 80px 5%; text-align: center; }
-        .how-to-book h2 { color: var(--blanco); margin-bottom: 50px; font-size: 2.2rem; }
-        .steps-container { display: flex; justify-content: space-around; max-width: 1000px; margin: auto; gap: 30px; }
+        .how-to-book { background: var(--azul-profundo); color: #fff; padding: 75px 5%; text-align: center; }
+        .how-to-book h2 { color: #fff; margin-bottom: 45px; font-size: 2.1rem; }
+        .steps-container { display: flex; justify-content: space-around; max-width: 1000px; margin: auto; gap: 28px; }
         .step { flex: 1; }
         .step-icon {
-            width: 80px; height: 80px; background: var(--azul-caribe); border-radius: 50%;
-            display: flex; justify-content: center; align-items: center; margin: 0 auto 20px;
-            font-size: 2rem; color: var(--blanco); box-shadow: 0 0 0 10px rgba(0, 168, 232, 0.2);
+            width: 76px; height: 76px; background: var(--azul-caribe); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; margin: 0 auto 18px;
+            font-size: 1.8rem; color: #fff; box-shadow: 0 0 0 10px rgba(0, 168, 232, 0.2);
         }
-        .step h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--amarillo-boton); }
-        .step p { font-size: 0.95rem; line-height: 1.5; opacity: 0.9; }
+        .step h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--amarillo); }
+        .step p { font-size: 0.92rem; line-height: 1.5; opacity: 0.92; }
         .trust-badge {
-            margin-top: 40px; padding: 20px 30px; background: rgba(255,255,255,0.1);
+            margin-top: 38px; padding: 18px 28px; background: rgba(255,255,255,0.1);
             border-radius: 15px; display: inline-block; border: 1px dashed rgba(255,255,255,0.5);
         }
 
-        /* MODAL DE RESERVA */
-        .modal-backdrop {
-            position: fixed; inset: 0; background: rgba(0, 30, 60, 0.7);
-            backdrop-filter: blur(5px); display: none; justify-content: center;
-            align-items: center; z-index: 2000; padding: 20px;
-        }
-        .modal-backdrop.active { display: flex; }
-        .modal-box {
-            background: var(--blanco); color: var(--texto-oscuro); border-radius: 24px;
-            padding: 32px; max-width: 440px; width: 100%; position: relative;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-        }
-        .modal-close {
-            position: absolute; top: 15px; right: 18px; background: none; border: none;
-            font-size: 1.6rem; cursor: pointer; color: #666;
-        }
-        .modal-box h3 { color: var(--azul-profundo); margin-bottom: 8px; }
-        .modal-box p { font-size: 0.9rem; margin-bottom: 18px; color: #555; }
-        .modal-box label { display: block; font-size: 0.85rem; font-weight: 700; margin: 10px 0 5px; }
-        .modal-box input, .modal-box select {
-            width: 100%; padding: 12px 14px; border: 1px solid #d0d7de;
-            border-radius: 12px; font-family: inherit; font-size: 0.95rem;
-        }
-        .modal-box .btn { width: 100%; margin-top: 20px; text-align: center; }
-
         /* WHATSAPP */
         .whatsapp-float {
-            position: fixed; bottom: 30px; right: 30px; background-color: #25D366; color: white;
+            position: fixed; bottom: 26px; right: 26px; background: #25D366; color: #fff;
             width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center;
-            align-items: center; font-size: 2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            align-items: center; font-size: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
             z-index: 100; transition: transform 0.3s; text-decoration: none;
         }
         .whatsapp-float:hover { transform: scale(1.1); }
 
-        footer { background: #111; color: white; text-align: center; padding: 30px 20px; }
+        footer { background: #0f172a; color: #fff; text-align: center; padding: 28px 20px; font-size: 0.9rem; }
 
+        @media (max-width: 900px) {
+            .quoter-grid { grid-template-columns: 1fr; }
+        }
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.8rem; }
-            .hero .cursiva { font-size: 2.2rem; }
-            .booking-widget { border-radius: 20px; flex-direction: column; width: 100%; max-width: 380px; }
-            .booking-widget select, .booking-widget input, .booking-widget .btn { width: 100%; }
-            .bento-grid { grid-template-columns: 1fr; grid-auto-rows: 220px; }
-            .item-1, .item-2, .item-3, .item-4 { grid-column: span 1; grid-row: span 1; }
-            .item-1 { grid-row: span 2; }
-            .steps-container { flex-direction: column; gap: 40px; }
-            .drive-frame-wrapper iframe { height: 480px; }
+            .hero h1 { font-size: 2.6rem; }
+            .hero .cursiva { font-size: 2.1rem; }
+            .catalog-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .quoter-wrapper { padding: 20px; }
+            .steps-container { flex-direction: column; gap: 36px; }
+            .drive-frame-wrapper iframe { height: 460px; }
         }
     </style>
 
@@ -202,7 +246,10 @@
 
     <nav>
         <div class="logo">MAGIL <span>TOUR</span></div>
-        <a href="#tours" class="btn">RESERVAR YA</a>
+        <div class="nav-actions">
+            <a href="#catalogo" class="btn btn-outline btn-sm">CATÁLOGO</a>
+            <a href="#cotizador" class="btn btn-sm"><i class="fas fa-calculator"></i> COTIZAR</a>
+        </div>
     </nav>
 
     <header class="hero">
@@ -210,61 +257,109 @@
             <source src="VIDEO-2026-08-31-09-32-31.mp4" type="video/mp4">
         </video>
         <div class="hero-overlay"></div>
-
-        <div style="z-index: 2; position: relative; width: 100%; max-width: 900px;">
-            <span class="cursiva">Explora San Andrés</span>
-            <h1>Vive el mar<br>como nunca</h1>
-
-            <div class="booking-widget">
-                <select id="tour-select">
-                    <option value="">¿Qué quieres hacer?</option>
-                    <option value="Pontón Exclusivo">Alquiler de Pontón</option>
-                    <option value="Buceo / Acuanautas">Buceo / Acuanautas</option>
-                    <option value="Chiva Rumbera">Chiva Rumbera</option>
-                    <option value="Motos Eléctricas">Motos Eléctricas</option>
-                </select>
-                <input type="date" id="date-select">
-                <input type="number" id="people-select" placeholder="N° de Personas" min="1" value="2">
-                <button class="btn" type="button" onclick="buscarTour()">BUSCAR AVENTURA</button>
+        <div style="z-index: 2; position: relative; max-width: 850px;">
+            <span class="cursiva">Explora San Andrés Isla</span>
+            <h1>Vive el mar de los<br>7 colores</h1>
+            <p>Conoce qué incluye cada paseo, calcula al instante el precio exacto para tu familia o grupo y asegura tu cupo por adelantado.</p>
+            <div class="hero-cta">
+                <a href="#cotizador" class="btn"><i class="fas fa-calculator"></i> ABRIR AUTOCOTIZADOR</a>
+                <a href="#catalogo" class="btn" style="background:#fff; color:#004e89;">VER QUÉ INCLUYE CADA TOUR</a>
             </div>
         </div>
     </header>
 
-    <section class="tours-section" id="tours">
-        <span class="cursiva" style="text-align: center;">Nuestros Servicios</span>
-        <h2 class="section-title">ELIGE TU PRÓXIMA AVENTURA</h2>
+    <!-- CATÁLOGO COMPLETO Y DETALLADO -->
+    <section class="section" id="catalogo">
+        <span class="cursiva" style="text-align:center;">Todo claro antes de reservar</span>
+        <h2 class="section-title">CATÁLOGO DE EXPERIENCIAS</h2>
+        <p class="section-sub">Toca <strong>"Ver qué incluye y detalles"</strong> en cualquier servicio para revisar itinerario, horarios, reglas para niños y recomendaciones.</p>
 
-        <div class="bento-grid">
-            <button type="button" class="bento-item item-1" onclick="abrirReserva('Pontón Exclusivo')">
-                <div class="bento-content">
-                    <h3>🛥️ Pontón Exclusivo</h3>
-                    <p>Mar de los 7 colores, Acuario, Haynes Cay y Rocky Cay.</p>
-                    <span class="price-tag">RESERVA YA</span>
+        <div class="filter-tabs">
+            <button type="button" class="tab-btn active" onclick="filtrarCatalogo('todos', this)">Todos</button>
+            <button type="button" class="tab-btn" onclick="filtrarCatalogo('mar', this)">🚤 Mar y Playas</button>
+            <button type="button" class="tab-btn" onclick="filtrarCatalogo('aventura', this)">🤿 Buceo y Aventura</button>
+            <button type="button" class="tab-btn" onclick="filtrarCatalogo('isla', this)">🚌 Vuelta a la Isla y Noche</button>
+            <button type="button" class="tab-btn" onclick="filtrarCatalogo('vehiculos', this)">🛵 Motos, Carritos y Mulas</button>
+            <button type="button" class="tab-btn" onclick="filtrarCatalogo('combos', this)">🔥 Súper Combos</button>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid"></div>
+    </section>
+
+    <!-- AUTOCOTIZADOR INTERACTIVO -->
+    <section class="section" id="cotizador">
+        <div class="quoter-wrapper">
+            <span class="cursiva" style="text-align:center; color:#ffbe0b;">Calcula tu viaje al instante</span>
+            <h2 class="section-title" style="color:#fff; margin-bottom:28px;">AUTOCOTIZADOR MAGIL TOUR</h2>
+
+            <div class="quoter-grid">
+                <!-- Columna Izquierda: Configuración -->
+                <div class="quoter-box">
+                    <h3>1. Configura tu grupo y fecha</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="q-adults">Adultos</label>
+                            <input type="number" id="q-adults" min="1" value="2" oninput="actualizarCotizacion()">
+                        </div>
+                        <div class="form-group">
+                            <label for="q-kids-4plus">Niños (4 a 11 años)</label>
+                            <input type="number" id="q-kids-4plus" min="0" value="0" oninput="actualizarCotizacion()">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="q-kids-under4">Niños menores de 4 años</label>
+                            <input type="number" id="q-kids-under4" min="0" value="0" oninput="actualizarCotizacion()">
+                        </div>
+                        <div class="form-group">
+                            <label for="q-days">Días / Unidades (solo vehículos)</label>
+                            <input type="number" id="q-days" min="1" value="1" oninput="actualizarCotizacion()">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="q-date">Fecha aproximada del viaje</label>
+                            <input type="date" id="q-date" onchange="actualizarCotizacion()">
+                        </div>
+                        <div class="form-group">
+                            <label for="q-payment">Medio de pago preferido</label>
+                            <select id="q-payment" onchange="actualizarCotizacion()">
+                                <option value="PSE / Transferencia">PSE / Transferencia</option>
+                                <option value="Nequi / Daviplata">Nequi / Daviplata</option>
+                                <option value="Tarjeta Crédito / Débito">Tarjeta Crédito / Débito</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top:10px;">2. Selecciona tus servicios</h3>
+                    <div class="service-picker" id="service-picker"></div>
                 </div>
-            </button>
-            <button type="button" class="bento-item item-2" onclick="abrirReserva('Buceo en San Andrés')">
-                <div class="bento-content">
-                    <h3>🤿 Buceo en San Andrés</h3>
-                    <p>Deja tu experiencia en la isla en nuestras manos.</p>
-                    <span class="price-tag">Reserva 30% Anticipado</span>
+
+                <!-- Columna Derecha: Resumen en vivo -->
+                <div class="quoter-box">
+                    <h3>3. Resumen de tu cotización</h3>
+                    <ul class="summary-list" id="summary-list">
+                        <li style="color:#64748b;">Selecciona uno o más servicios para calcular tu total.</li>
+                    </ul>
+
+                    <div class="summary-total">
+                        <span>TOTAL ESTIMADO</span>
+                        <strong id="summary-total-value">$0 COP</strong>
+                    </div>
+
+                    <div class="rule-note" id="summary-notes">
+                        💡 <strong>Reglas de niños:</strong> En el <em>Trensito</em> pagan desde los 4 años (menores de 4 van cargados sin costo). En <em>Buceo</em> la edad mínima es 10 años. En <em>Paddle Nocturno</em> aplica desde 4 años.
+                    </div>
+
+                    <button type="button" class="btn" style="width:100%;" onclick="enviarCotizacionWhatsApp()">
+                        <i class="fab fa-whatsapp" style="font-size:1.2rem;"></i> RESERVAR Y SOLICITAR LINK DE PAGO
+                    </button>
                 </div>
-            </button>
-            <button type="button" class="bento-item item-3" onclick="abrirReserva('Chiva Rumbera')">
-                <div class="bento-content">
-                    <h3>🚌 Chiva Rumbera</h3>
-                    <span class="price-tag">RESERVA YA</span>
-                </div>
-            </button>
-            <button type="button" class="bento-item item-4" onclick="abrirReserva('Moto Eléctrica')">
-                <div class="bento-content">
-                    <h3>🛵 Moto Eléctrica</h3>
-                    <span class="price-tag">RESERVA YA</span>
-                </div>
-            </button>
+            </div>
         </div>
     </section>
 
-    <!-- GALERÍA CONECTADA DIRECTAMENTE A TU GOOGLE DRIVE (Se actualiza sola) -->
+    <!-- GALERÍA CONECTADA A GOOGLE DRIVE -->
     <section class="drive-gallery" id="galeria">
         <span class="cursiva">Actualizado en Tiempo Real</span>
         <h2 class="section-title">GALERÍA MAGIL TOUR</h2>
@@ -277,123 +372,660 @@
         </div>
     </section>
 
+    <!-- CÓMO PAGAR POR ADELANTADO -->
     <section class="how-to-book">
         <h2>ASEGURA TU CUPO EN 3 SIMPLES PASOS 🌴</h2>
         <div class="steps-container">
             <div class="step">
-                <div class="step-icon"><i class="fas fa-mouse-pointer"></i></div>
-                <h3>1. ELIGE TU PARCHE</h3>
-                <p>Selecciona tu tour, fecha y número de personas directamente en nuestra web.</p>
+                <div class="step-icon"><i class="fas fa-calculator"></i></div>
+                <h3>1. COTIZA Y ELIGE</h3>
+                <p>Revisa qué incluye cada paseo y arma tu cotización exacta para tu grupo.</p>
             </div>
             <div class="step">
                 <div class="step-icon"><i class="fas fa-credit-card"></i></div>
-                <h3>2. PAGA 100% SEGURO</h3>
-                <p>Abona tu reserva por adelantado. Aceptamos PSE, Nequi, Daviplata y Tarjetas.</p>
+                <h3>2. ABONA 100% SEGURO</h3>
+                <p>Separa tu cupo por adelantado vía PSE, Nequi, Daviplata o Tarjeta.</p>
             </div>
             <div class="step">
                 <div class="step-icon"><i class="fas fa-ticket-alt"></i></div>
                 <h3>3. RECIBE TU VOUCHER</h3>
-                <p>Tu ticket digital llega a tu WhatsApp al instante. ¡Cero filas en la isla!</p>
+                <p>Te enviamos tu confirmación digital por WhatsApp. ¡Cero filas en la isla!</p>
             </div>
         </div>
-
         <div class="trust-badge">
-            <p>🔒 <strong>Pagos Procesados Seguros.</strong> PSE · Nequi · Daviplata · Tarjetas</p>
+            <p>🔒 <strong>Pagos Seguros y Verificados.</strong> Reembolso del 100% en actividades canceladas por clima.</p>
         </div>
     </section>
 
-    <!-- Modal de Reserva -->
-    <div class="modal-backdrop" id="reserva-modal">
-        <div class="modal-box">
-            <button class="modal-close" type="button" onclick="cerrarModal()">&times;</button>
-            <h3 id="modal-tour-title">Reservar Tour</h3>
-            <p>Completa estos datos para enviarte el link de pago anticipado y asegurar tu cupo.</p>
-
-            <label for="modal-date">Fecha del tour</label>
-            <input type="date" id="modal-date">
-
-            <label for="modal-people">Número de personas</label>
-            <input type="number" id="modal-people" min="1" value="2">
-
-            <label for="modal-payment">¿Cómo prefieres pagar?</label>
-            <select id="modal-payment">
-                <option value="PSE / Transferencia">PSE / Transferencia bancaria</option>
-                <option value="Nequi / Daviplata">Nequi / Daviplata</option>
-                <option value="Tarjeta de Crédito/Débito">Tarjeta de Crédito / Débito</option>
-            </select>
-
-            <button class="btn" type="button" onclick="confirmarReservaWhatsApp()">CONTINUAR AL PAGO</button>
-        </div>
-    </div>
-
-    <a href="https://wa.me/573022596474?text=Hola%20Magil%20Tour,%20quiero%20reservar%20un%20tour."
+    <a href="https://wa.me/573022596474?text=Hola%20Magil%20Tour,%20vi%20el%20cat%C3%A1logo%20y%20quiero%20reservar."
        class="whatsapp-float" target="_blank" onclick="trackPixel('Contact', {content_name: 'WhatsApp Flotante'})">
         <i class="fab fa-whatsapp"></i>
     </a>
 
     <footer>
         <p>&copy; 2026 Magil Tour San Andrés. Todos los derechos reservados.</p>
-        <p style="font-size: 0.8rem; margin-top: 5px; opacity: 0.6;">Políticas de Reembolso y Cancelación aplicables.</p>
+        <p style="font-size:0.8rem; margin-top:6px; opacity:0.65;">WhatsApp oficial de reservas: +57 302 2596474</p>
     </footer>
 
     <script>
         const WHATSAPP_NUMBER = '573022596474';
-        let tourSeleccionado = '';
+
+        // CATÁLOGO COMPLETO CON INFORMACIÓN REAL DE MAGIL TOUR
+        // tipoCobro: 'persona' | 'persona_desde4' | 'vehiculo' | 'consultar'
+        const CATALOGO = [
+            {
+                id: 'ponton',
+                categoria: 'mar',
+                etiqueta: 'Plan Estrella',
+                nombre: '🛥️ Súper Paseo en Pontón — Mar de los 7 Colores',
+                precio: 60000,
+                precioTexto: '$60.000 / persona',
+                tipoCobro: 'persona',
+                horario: '6 a 7 horas (Día completo)',
+                capacidad: '14 a 15 pasajeros',
+                resumen: 'Embarcación amoblada y súper cómoda recorriendo los mejores puntos del mar de los 7 colores.',
+                incluye: [
+                    'Acuario + Haynes Cay (~3h): snorkel, mantarrayas y puente flotante',
+                    'Palito (~1h): aguas turquesas y piscina natural para caminar sobre el mar',
+                    'Rocky Cay / San Luis (~2h): barco encallado, playa de arena blanca',
+                    'Tour Bahía + Manglares (~30 min): recorrido panorámico'
+                ],
+                noIncluye: ['Almuerzo ni bebidas', 'Impuestos de ingreso si aplican'],
+                recomendaciones: 'Llevar zapatos de mar, bloqueador solar, toalla, bebidas y snacks.'
+            },
+            {
+                id: 'amanecer_lancha',
+                categoria: 'mar',
+                etiqueta: 'Amanecer',
+                nombre: '🌅 Tour Amanecer en Lancha',
+                precio: 110000,
+                precioTexto: '$110.000 / persona',
+                tipoCobro: 'persona',
+                horario: '5:00 a.m. a 8:30 a.m. (Recogida 4:30 a.m.)',
+                capacidad: 'Todos los días',
+                resumen: 'Opción rápida y divertida en las tranquilas aguas del amanecer detrás del Acuario.',
+                incluye: [
+                    'Transporte terrestre de recogida',
+                    'Snorkel detrás del Acuario (peces, corales, anémonas, rayas y tiburones)',
+                    'Caretas de vidrio para snorkel',
+                    'Snack viajero (sánduche, jugo y café)'
+                ],
+                noIncluye: ['Transporte de regreso al hotel', 'Paquete de fotos o videos (opcional)'],
+                recomendaciones: 'Llevar traje de baño y toalla.'
+            },
+            {
+                id: 'amanecer_ponton',
+                categoria: 'mar',
+                etiqueta: 'Amanecer',
+                nombre: '🌅 Tour Amanecer en Pontón',
+                precio: 130000,
+                precioTexto: '$130.000 / persona',
+                tipoCobro: 'persona',
+                horario: '5:00 a.m. a 8:30 a.m. (Recogida 4:30 a.m.)',
+                capacidad: 'Ambiente familiar',
+                resumen: 'Cómodo, con música a bordo y ambiente familiar viendo amanecer en el mar.',
+                incluye: [
+                    'Transporte terrestre de recogida',
+                    'Snorkel detrás del Acuario (peces, corales, rayas y tiburones)',
+                    'Caretas de vidrio para snorkel',
+                    'Snack viajero (sánduche, jugo y café)'
+                ],
+                noIncluye: ['Transporte de regreso al hotel', 'Fotos o videos (opcional)'],
+                recomendaciones: 'Llevar traje de baño y toalla.'
+            },
+            {
+                id: 'amanecer_velero',
+                categoria: 'mar',
+                etiqueta: 'Amanecer VIP',
+                nombre: '⛵ Tour Amanecer en Velero',
+                precio: 180000,
+                precioTexto: '$180.000 / persona',
+                tipoCobro: 'persona',
+                horario: '5:00 a.m. a 8:30 a.m. (Recogida 4:30 a.m.)',
+                capacidad: 'Exclusivo y relajado',
+                resumen: 'La forma más exclusiva y relajada de disfrutar el amanecer y hacer snorkel.',
+                incluye: [
+                    'Transporte terrestre de recogida',
+                    'Snorkel detrás del Acuario (peces, corales, rayas y tiburones)',
+                    'Caretas de vidrio para snorkel',
+                    'Snack viajero (sánduche, jugo y café)'
+                ],
+                noIncluye: ['Transporte de regreso al hotel', 'Fotos o videos (opcional)'],
+                recomendaciones: 'Llevar traje de baño y toalla.'
+            },
+            {
+                id: 'buceo',
+                categoria: 'aventura',
+                etiqueta: 'Sin Experiencia',
+                nombre: '🤿 Mini Curso de Buceo San Andrés',
+                precio: 100000,
+                precioTexto: '$100.000 / persona',
+                tipoCobro: 'persona',
+                horario: 'Duración 3h 30m | Salidas: 8:00am, 11:00am, 1:30pm',
+                capacidad: 'Edad mínima 10 años',
+                resumen: 'Sumérgete en aguas cristalinas con instructor certificado todo el tiempo. No necesitas experiencia.',
+                incluye: [
+                    'Clase teórica rápida (seguridad y señales básicas)',
+                    'Práctica en aguas tranquilas (hasta 3m)',
+                    '1 inmersión guiada de 35-40 min (hasta 8m)',
+                    'Equipo completo de buceo, seguro y certificado de participación',
+                    'Traslado ida y regreso desde tu hotel a la escuela'
+                ],
+                noIncluye: ['Fotos y videos submarinos (opcional)'],
+                recomendaciones: 'OBLIGATORIO: No volar 18 horas después. Edad mínima 10 años. Traer traje de baño, bloqueador biodegradable y toalla.'
+            },
+            {
+                id: 'paddle',
+                categoria: 'aventura',
+                etiqueta: 'Nocturno',
+                nombre: '🌙 Paddle Board Nocturno',
+                precio: 200000,
+                precioTexto: '$200.000 / persona',
+                tipoCobro: 'persona_desde4',
+                horario: '6:00 p.m. a 8:00 p.m. (Recogida 5:00 - 5:15 p.m.)',
+                capacidad: 'Desde 4 años (tabla individual o doble)',
+                resumen: 'Recorrido mágico al atardecer y bajo la noche en Wild Life Km 13 con música ambiental.',
+                incluye: [
+                    '2 horas de experiencia en tabla individual o doble',
+                    'Fotos y videos incluidos',
+                    'Transporte ida y regreso',
+                    '1 bebida incluida y música ambiental'
+                ],
+                noIncluye: ['Bebidas adicionales (disponibles a la venta)'],
+                recomendaciones: 'Depende del clima (si se cancela por clima, reembolso 100%). Descuento para grupos.'
+            },
+            {
+                id: 'trensito',
+                categoria: 'isla',
+                etiqueta: 'Familiar',
+                nombre: '🚂 Trensito — Vuelta a la Isla',
+                precio: 75000,
+                precioTexto: '$75.000 / persona',
+                tipoCobro: 'persona_desde4',
+                horario: '9:00 a.m. a 1:00 p.m. | 2:30 p.m. a 6:30 p.m.',
+                capacidad: 'Niños pagan desde 4 años',
+                resumen: 'Recorrido divertido y cómodo en tren turístico por los principales atractivos de San Andrés.',
+                incluye: [
+                    'Casa Museo Isleña (entrada opcional $20.000)',
+                    'Letras I LOVE SAI (parada fotográfica 10 min)',
+                    'West View: piscina natural con tobogán y trampolín (entrada $10.000)',
+                    'Calle de las Palmeras y Playa Charquitos (parada de baño)',
+                    'Hoyo Soplador (si está soplando; bebida típica ~$25.000 para 1-3 pax)'
+                ],
+                noIncluye: ['Entradas a atractivos mencionados'],
+                recomendaciones: 'Niños menores de 4 años no pagan (deben ir cargados).'
+            },
+            {
+                id: 'chiva',
+                categoria: 'isla',
+                etiqueta: 'Cultural',
+                nombre: '🚌 Chiva Tour — Vuelta a la Isla',
+                precio: null,
+                precioTexto: 'Consultar tarifa',
+                tipoCobro: 'consultar',
+                horario: '9:00 a.m. o 2:00 p.m. (3h 45m aprox.)',
+                capacidad: 'Con guía local',
+                resumen: 'Recorrido lleno de alegría, música y cultura isleña a bordo de una colorida Chiva típica.',
+                incluye: [
+                    'Casa Museo Isleña ($20.000 pp, 35 min)',
+                    'Cueva de Morgan ($30.000 pp, solo mañana) o Museo The Persistence ($20.000 pp, solo tarde)',
+                    'Piscinita West View ($10.000 pp, 40 min)',
+                    'Hoyo Soplador (avistamiento)'
+                ],
+                noIncluye: ['Entradas a cada atractivo'],
+                recomendaciones: 'Llevar ropa cómoda, traje de baño y efectivo para las entradas.'
+            },
+            {
+                id: 'parasail',
+                categoria: 'aventura',
+                etiqueta: 'Adrenalina',
+                nombre: '🪂 Parasail — Vuelo Panorámico',
+                precio: null,
+                precioTexto: 'Consultar tarifa',
+                tipoCobro: 'consultar',
+                horario: '9:00am, 11:00am, 2:00pm, 4:00pm (~2h total)',
+                capacidad: 'Vuelo de 15 a 20 min',
+                resumen: 'Vuela entre 10 y 120 metros sobre el mar de los 7 colores con todas las medidas de seguridad.',
+                incluye: [
+                    'Recorrido en embarcación por la bahía',
+                    'Vuelo en parasail con equipo de seguridad',
+                    'Acompañamiento de guías y tripulación especializada'
+                ],
+                noIncluye: ['Fotos ni videos (opcional con costo adicional)'],
+                recomendaciones: 'No apto para embarazadas, personas con vértigo, problemas cardíacos o bajo efectos del alcohol.'
+            },
+            {
+                id: 'noche_blanca',
+                categoria: 'isla',
+                etiqueta: 'Fiesta VIP',
+                nombre: '✨ Noche Blanca en Catamarán',
+                precio: null,
+                precioTexto: 'Consultar tarifa',
+                tipoCobro: 'consultar',
+                horario: 'Encuentro 6:30pm | 7:00pm a 10:00pm',
+                capacidad: 'Muelle Marina Portofino',
+                resumen: 'Navega la bahía iluminada con música en vivo, DJ, bailarines, concursos y cena buffet.',
+                incluye: [
+                    'Paseo completo en catamarán',
+                    'Cena buffet (mariscos, carnes, guarniciones y postres)',
+                    'Barra libre: ron, aguardiente, refrescos, jugos y cócteles ligeros',
+                    'DJ, animador, shows y concursos'
+                ],
+                noIncluye: ['Cerveza, cócteles con crema o licores importados', 'Transporte al muelle', 'Fotos/videos ni propinas'],
+                recomendaciones: 'Código de vestimenta: Ropa totalmente blanca o clara.'
+            },
+            {
+                id: 'yate_rumba',
+                categoria: 'isla',
+                etiqueta: 'Discoteca Flotante',
+                nombre: '🎉 Yate Rumba San Andrés',
+                precio: null,
+                precioTexto: 'Consultar tarifa',
+                tipoCobro: 'consultar',
+                horario: 'Encuentro 7:00pm | 7:30pm a 11:00pm',
+                capacidad: 'Muelle Toninos Marina',
+                resumen: 'La rumba más famosa de la isla en el mar con reguetón, champeta, salsa y pista de baile.',
+                incluye: [
+                    'Paseo completo en yate por la bahía',
+                    'Barra libre: cócteles con ron, aguardiente, vodka, refrescos y jugos',
+                    'DJ profesional + animador todo el recorrido'
+                ],
+                noIncluye: ['Alimentación', 'Cerveza o licores importados', 'Transporte al muelle ni impuesto de muelle'],
+                recomendaciones: 'Ropa cómoda, colorida y la mejor actitud.'
+            },
+            {
+                id: 'semisubmarino',
+                categoria: 'mar',
+                etiqueta: 'Sin Sumergirse',
+                nombre: '🚢 Tour Semisubmarino',
+                precio: null,
+                precioTexto: 'Consultar tarifa',
+                tipoCobro: 'consultar',
+                horario: 'Consultar horarios',
+                capacidad: 'Ideal para familias',
+                resumen: 'Observa peces tropicales y corales desde cabina panorámica sin necesidad de sumergirte.',
+                incluye: [
+                    'Recorrido en barco semisubmarino',
+                    'Caretas y chaleco salvavidas para actividad de snorkel'
+                ],
+                noIncluye: ['Transporte al muelle'],
+                recomendaciones: 'Ideal para familias con niños pequeños o adultos mayores.'
+            },
+            {
+                id: 'bahia_johnny',
+                categoria: 'mar',
+                etiqueta: 'Full Day Lancha',
+                nombre: '🏝️ Tour Bahía + Johnny Cay + Acuario',
+                precio: null,
+                precioTexto: 'Consultar tarifa',
+                tipoCobro: 'consultar',
+                horario: '9:00 a.m. a 3:30 p.m.',
+                capacidad: 'Transporte en lancha',
+                resumen: 'Todo el recorrido en un mismo día por los cayos e islas más emblemáticas.',
+                incluye: [
+                    'Tour Bahía y Sur Bahía',
+                    'Johnny Cay (playa blanca y cultura raizal)',
+                    'Acuario y Haynes Cay',
+                    'Recorrido por Manglares'
+                ],
+                noIncluye: ['Almuerzo ni impuesto ecológico de Johnny Cay'],
+                recomendaciones: 'Llevar zapatos de mar, bloqueador y toalla.'
+            },
+            {
+                id: 'moto',
+                categoria: 'vehiculos',
+                etiqueta: 'Movilidad',
+                nombre: '🛵 Alquiler de Moto (Día)',
+                precio: 100000,
+                precioTexto: '$100.000 / día',
+                tipoCobro: 'vehiculo',
+                horario: '9:00 a.m. a 6:00 p.m. (24h: $130.000)',
+                capacidad: '1 a 2 personas',
+                resumen: 'Rápida y ágil para moverte por toda la isla sin complicaciones.',
+                incluye: ['Alquiler por el día (9am a 6pm)', 'Cascos incluidos'],
+                noIncluye: ['Combustible (se entrega y se devuelve tanqueada)'],
+                recomendaciones: 'Si la necesitas 24 horas completas el valor es $130.000 COP.'
+            },
+            {
+                id: 'trimoto',
+                categoria: 'vehiculos',
+                etiqueta: 'Sin Licencia',
+                nombre: '🛺 Trimoto Eléctrica',
+                precio: 170000,
+                precioTexto: '$170.000 / día',
+                tipoCobro: 'vehiculo',
+                horario: '9:00 a.m. a 6:00 p.m.',
+                capacidad: '2 adultos (+ 1 niño menor de 7 años)',
+                resumen: 'Seguras, modernas y muy fáciles de manejar para recorrer la isla a tu ritmo.',
+                incluye: ['Se entrega cargada', 'No requiere licencia de conducción'],
+                noIncluye: ['Entradas a atractivos'],
+                recomendaciones: 'Solo necesitas saber manejar moto o bicicleta.'
+            },
+            {
+                id: 'carrito_sencillo',
+                categoria: 'vehiculos',
+                etiqueta: 'Sin Licencia',
+                nombre: '⚡ Carrito Eléctrico Sencillo',
+                precio: 180000,
+                precioTexto: '$180.000 / día',
+                tipoCobro: 'vehiculo',
+                horario: '9:00 a.m. a 6:00 p.m.',
+                capacidad: 'Máximo 3 personas',
+                resumen: 'Exclusivo para dar UNA vuelta completa a la isla parando en todos los miradores y playas.',
+                incluye: ['Se entrega 100% cargado', 'NO necesita licencia de conducción'],
+                noIncluye: ['Entradas a atractivos'],
+                recomendaciones: 'Ideal si son hasta 3 personas y nadie tiene licencia.'
+            },
+            {
+                id: 'carrito_grande',
+                categoria: 'vehiculos',
+                etiqueta: 'Sin Licencia',
+                nombre: '⚡ Carrito Eléctrico Grande',
+                precio: 210000,
+                precioTexto: '$210.000 / día',
+                tipoCobro: 'vehiculo',
+                horario: '9:00 a.m. a 6:00 p.m.',
+                capacidad: 'Máximo 3 personas (más espacio)',
+                resumen: 'Versión amplia para dar UNA vuelta completa a la isla con total comodidad.',
+                incluye: ['Se entrega 100% cargado', 'NO necesita licencia de conducción'],
+                noIncluye: ['Entradas a atractivos'],
+                recomendaciones: 'Se devuelve a las 6:00 p.m.'
+            },
+            {
+                id: 'mula_pequena',
+                categoria: 'vehiculos',
+                etiqueta: 'Requiere Licencia',
+                nombre: '🚙 Mula Pequeña (2 personas)',
+                precio: 300000,
+                precioTexto: '$300.000 / día',
+                tipoCobro: 'vehiculo',
+                horario: 'Por día',
+                capacidad: '2 personas',
+                resumen: 'Vehículo tipo 4x4 abierto, cómodo para recorrer toda la isla sin afán.',
+                incluye: ['Alquiler por día'],
+                noIncluye: ['Combustible'],
+                recomendaciones: 'Requiere licencia de conducción vigente. Tarifas sujetas a temporada.'
+            },
+            {
+                id: 'mula_mediana',
+                categoria: 'vehiculos',
+                etiqueta: 'Requiere Licencia',
+                nombre: '🚙 Mula Mediana (3 a 5 personas)',
+                precio: 300000,
+                precioTexto: 'Desde $300.000 / día',
+                tipoCobro: 'vehiculo',
+                horario: 'Por día ($300k a $350k según temporada)',
+                capacidad: '3 a 5 personas',
+                resumen: 'La favorita de familias y grupos de amigos para recorrer San Andrés juntos.',
+                incluye: ['Alquiler por día'],
+                noIncluye: ['Combustible'],
+                recomendaciones: 'Requiere licencia de conducción vigente.'
+            },
+            {
+                id: 'mula_grande',
+                categoria: 'vehiculos',
+                etiqueta: 'Requiere Licencia',
+                nombre: '🚙 Mula Grande (3 a 6 personas)',
+                precio: 350000,
+                precioTexto: 'Desde $350.000 / día',
+                tipoCobro: 'vehiculo',
+                horario: 'Por día ($350k a $430k según temporada)',
+                capacidad: '3 a 6 personas',
+                resumen: 'Máxima capacidad y comodidad para grupos grandes.',
+                incluye: ['Alquiler por día'],
+                noIncluye: ['Combustible'],
+                recomendaciones: 'Requiere licencia de conducción vigente.'
+            },
+            {
+                id: 'combo_buceo_ponton',
+                categoria: 'combos',
+                etiqueta: 'Precio Especial',
+                nombre: '🔥 Súper Combo: Buceo + Pontón',
+                precio: null,
+                precioTexto: 'Precio Combo · Consultar',
+                tipoCobro: 'consultar',
+                horario: '2 experiencias inolvidables',
+                capacidad: 'Cupos limitados',
+                resumen: 'Combina el Mini Curso de Buceo (equipo + teoría + inmersión) con el Pontón Colectivo por 7 colores.',
+                incluye: [
+                    'Buceo completo con instructor y equipo',
+                    'Pontón: Acuario, Haynes Cay, Palito, Manglares, Bahía y Rocky Cay'
+                ],
+                noIncluye: ['Almuerzo'],
+                recomendaciones: 'Pregunta por nuestra tarifa promocional de combo.'
+            },
+            {
+                id: 'combo_completo',
+                categoria: 'combos',
+                etiqueta: 'Promo + Descuento',
+                nombre: '🔥 Combo Completo: Buceo + Pontón + Johnny Cay',
+                precio: null,
+                precioTexto: 'Precio Combo · Consultar',
+                tipoCobro: 'consultar',
+                horario: 'Lo hacen en 2 o 3 días como prefieran',
+                capacidad: 'Incluye dto. en carritos y motos',
+                resumen: 'El paquete ideal para vivir lo mejor del mar en 2 o 3 días a tu ritmo.',
+                incluye: [
+                    'Buceo (3 horas con instructor)',
+                    'Tour en Pontón (Acuario, Haynes Cay, Palito, Rocky Cay y Manglares)',
+                    'Johnny Cay (cruce en lancha y tiempo libre)',
+                    'Descuento especial en carritos eléctricos y motos'
+                ],
+                noIncluye: ['Almuerzos'],
+                recomendaciones: 'Ahorra reservando el paquete completo.'
+            },
+            {
+                id: 'combo_full',
+                categoria: 'combos',
+                etiqueta: '4 en 1',
+                nombre: '🔥 Súper Full Combo: Parasail + Buceo + Pontón + Johnny Cay',
+                precio: null,
+                precioTexto: 'Precio Combo · Consultar',
+                tipoCobro: 'consultar',
+                horario: '4 experiencias imperdibles',
+                capacidad: 'Todo en un solo paquete',
+                resumen: 'Las 4 actividades top de San Andrés en un solo paquete con tarifa preferencial.',
+                incluye: [
+                    'Parasail (vuelo ~15 min)',
+                    'Buceo con instructor y equipo',
+                    'Pontón Colectivo (6 a 7 horas)',
+                    'Johnny Cay'
+                ],
+                noIncluye: ['Almuerzos ni fotos'],
+                recomendaciones: 'Consulta disponibilidad para organizar el cronograma de tus días.'
+            }
+        ];
+
+        const seleccionados = new Set(['ponton']);
 
         function trackPixel(eventName, params = {}) {
-            if (typeof fbq === 'function') {
-                fbq('track', eventName, params);
-            }
+            if (typeof fbq === 'function') fbq('track', eventName, params);
         }
 
-        function buscarTour() {
-            const tour = document.getElementById('tour-select').value;
-            const date = document.getElementById('date-select').value;
-            const people = document.getElementById('people-select').value || '2';
+        function formatoCOP(valor) {
+            return '$' + valor.toLocaleString('es-CO') + ' COP';
+        }
 
-            if (!tour) {
-                alert('Por favor selecciona qué tour te interesa.');
+        function renderCatalogo(filtro = 'todos') {
+            const grid = document.getElementById('catalog-grid');
+            grid.innerHTML = '';
+
+            const items = filtro === 'todos' ? CATALOGO : CATALOGO.filter(i => i.categoria === filtro);
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'tour-card';
+                const estaEnCotizador = seleccionados.has(item.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="tour-header">
+                            <span class="tour-cat">${item.etiqueta}</span>
+                            <span class="tour-price-badge">${item.precioTexto}</span>
+                        </div>
+                        <h3>${item.nombre}</h3>
+                        <div class="tour-meta">
+                            <span><i class="far fa-clock"></i> ${item.horario}</span>
+                            <span><i class="fas fa-users"></i> ${item.capacidad}</span>
+                        </div>
+                        <p class="tour-desc">${item.resumen}</p>
+                        <details class="tour-details">
+                            <summary>Ver qué incluye y detalles</summary>
+                            <span class="detail-label">✅ Incluye / Recorrido:</span>
+                            <ul>${item.incluye.map(x => `<li>${x}</li>`).join('')}</ul>
+                            <span class="detail-label">❌ No incluye:</span>
+                            <ul>${item.noIncluye.map(x => `<li>${x}</li>`).join('')}</ul>
+                            <span class="detail-label warn">💡 Importante:</span>
+                            <p>${item.recomendaciones}</p>
+                        </details>
+                    </div>
+                    <div class="tour-footer">
+                        <button type="button" class="btn btn-sm" onclick="agregarAlCotizador('${item.id}')">
+                            <i class="fas fa-${estaEnCotizador ? 'check' : 'plus'}"></i>
+                            ${estaEnCotizador ? 'EN TU COTIZACIÓN' : 'COTIZAR ESTE'}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filtrarCatalogo(cat, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderCatalogo(cat);
+        }
+
+        function renderPicker() {
+            const picker = document.getElementById('service-picker');
+            picker.innerHTML = '';
+            CATALOGO.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'pick-item';
+                div.innerHTML = `
+                    <label>
+                        <input type="checkbox" value="${item.id}" ${seleccionados.has(item.id) ? 'checked' : ''} onchange="toggleServicio('${item.id}', this.checked)">
+                        <span>${item.nombre}</span>
+                    </label>
+                    <span class="pick-price">${item.precioTexto}</span>
+                `;
+                picker.appendChild(div);
+            });
+        }
+
+        function toggleServicio(id, checked) {
+            if (checked) {
+                seleccionados.add(id);
+                const s = CATALOGO.find(x => x.id === id);
+                if (s) trackPixel('AddToCart', { content_name: s.nombre, value: s.precio || 0, currency: 'COP' });
+            } else {
+                seleccionados.delete(id);
+            }
+            actualizarCotizacion();
+        }
+
+        function agregarAlCotizador(id) {
+            seleccionados.add(id);
+            const s = CATALOGO.find(x => x.id === id);
+            if (s) trackPixel('AddToCart', { content_name: s.nombre, value: s.precio || 0, currency: 'COP' });
+            renderPicker();
+            actualizarCotizacion();
+            document.getElementById('cotizador').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function actualizarCotizacion() {
+            const adultos = Math.max(1, parseInt(document.getElementById('q-adults').value) || 1);
+            const ninos4 = Math.max(0, parseInt(document.getElementById('q-kids-4plus').value) || 0);
+            const ninosMenor4 = Math.max(0, parseInt(document.getElementById('q-kids-under4').value) || 0);
+            const dias = Math.max(1, parseInt(document.getElementById('q-days').value) || 1);
+
+            const list = document.getElementById('summary-list');
+            list.innerHTML = '';
+
+            let total = 0;
+            let tieneConsultar = false;
+
+            if (seleccionados.size === 0) {
+                list.innerHTML = '<li style="color:#64748b;">Selecciona uno o más servicios para calcular tu total.</li>';
+                document.getElementById('summary-total-value').textContent = '$0 COP';
                 return;
             }
 
-            trackPixel('Search', { search_string: tour });
-            abrirReserva(tour, date, people);
+            seleccionados.forEach(id => {
+                const item = CATALOGO.find(x => x.id === id);
+                if (!item) return;
+
+                let subtotal = 0;
+                let detalle = '';
+
+                if (item.tipoCobro === 'consultar') {
+                    tieneConsultar = true;
+                    detalle = 'Por confirmar con asesor';
+                } else if (item.tipoCobro === 'vehiculo') {
+                    subtotal = item.precio * dias;
+                    detalle = `${dias} día(s) / unidad(es) · ${formatoCOP(subtotal)}`;
+                } else if (item.tipoCobro === 'persona_desde4') {
+                    const pagan = adultos + ninos4;
+                    subtotal = item.precio * pagan;
+                    detalle = `${pagan} pax pagan${ninosMenor4 > 0 ? ` (${ninosMenor4} <4 años gratis)` : ''} · ${formatoCOP(subtotal)}`;
+                } else {
+                    const pagan = adultos + ninos4;
+                    subtotal = item.precio * pagan;
+                    detalle = `${pagan} pax · ${formatoCOP(subtotal)}`;
+                }
+
+                total += subtotal;
+
+                const li = document.createElement('li');
+                li.innerHTML = `<span>${item.nombre}</span><strong>${detalle}</strong>`;
+                list.appendChild(li);
+            });
+
+            const totalTexto = total > 0
+                ? formatoCOP(total) + (tieneConsultar ? ' + por confirmar' : '')
+                : 'Por confirmar';
+
+            document.getElementById('summary-total-value').textContent = totalTexto;
         }
 
-        function abrirReserva(nombreTour, fecha = '', personas = '2') {
-            tourSeleccionado = nombreTour;
-            document.getElementById('modal-tour-title').textContent = `Reservar: ${nombreTour}`;
-            document.getElementById('modal-date').value = fecha || document.getElementById('date-select').value || '';
-            document.getElementById('modal-people').value = personas || document.getElementById('people-select').value || '2';
-            document.getElementById('reserva-modal').classList.add('active');
+        function enviarCotizacionWhatsApp() {
+            if (seleccionados.size === 0) {
+                alert('Por favor selecciona al menos un servicio para cotizar.');
+                return;
+            }
 
-            trackPixel('InitiateCheckout', { content_name: nombreTour });
-        }
+            const adultos = Math.max(1, parseInt(document.getElementById('q-adults').value) || 1);
+            const ninos4 = Math.max(0, parseInt(document.getElementById('q-kids-4plus').value) || 0);
+            const ninosMenor4 = Math.max(0, parseInt(document.getElementById('q-kids-under4').value) || 0);
+            const dias = Math.max(1, parseInt(document.getElementById('q-days').value) || 1);
+            const fecha = document.getElementById('q-date').value || 'Por definir';
+            const pago = document.getElementById('q-payment').value;
+            const totalTexto = document.getElementById('summary-total-value').textContent;
 
-        function cerrarModal() {
-            document.getElementById('reserva-modal').classList.remove('active');
-        }
+            let lineas = [];
+            seleccionados.forEach(id => {
+                const item = CATALOGO.find(x => x.id === id);
+                if (item) lineas.push(`• ${item.nombre} (${item.precioTexto})`);
+            });
 
-        function confirmarReservaWhatsApp() {
-            const fecha = document.getElementById('modal-date').value || 'Por definir';
-            const personas = document.getElementById('modal-people').value || '1';
-            const pago = document.getElementById('modal-payment').value;
+            const mensaje =
+                `Hola Magil Tour 👋 Acabo de armar mi cotización en la web:\n\n` +
+                `📅 Fecha: ${fecha}\n` +
+                `👥 Grupo: ${adultos} adulto(s), ${ninos4} niño(s) (4-11 años), ${ninosMenor4} menor(es) de 4 años\n` +
+                `🗓️ Días/Unidades (vehículos): ${dias}\n\n` +
+                `🌴 Servicios seleccionados:\n${lineas.join('\n')}\n\n` +
+                `💰 Total estimado: ${totalTexto}\n` +
+                `💳 Medio de pago preferido: ${pago}\n\n` +
+                `¿Me confirman disponibilidad y el link/datos para hacer el abono anticipado?`;
 
-            const mensaje = `Hola Magil Tour 👋 Quiero reservar:\n` +
-                `• Tour: ${tourSeleccionado}\n` +
-                `• Fecha: ${fecha}\n` +
-                `• Personas: ${personas}\n` +
-                `• Método de pago anticipado: ${pago}\n\n` +
-                `¿Me envían el link o los datos para hacer el abono?`;
-
-            trackPixel('Lead', { content_name: tourSeleccionado });
+            trackPixel('InitiateCheckout', { content_name: 'Autocotizador Magil Tour' });
+            trackPixel('Lead', { content_name: 'Cotizacion WhatsApp' });
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`, '_blank');
-            cerrarModal();
         }
 
-        document.getElementById('reserva-modal').addEventListener('click', (e) => {
-            if (e.target.id === 'reserva-modal') cerrarModal();
-        });
+        renderCatalogo();
+        renderPicker();
+        actualizarCotizacion();
     </script>
 </body>
 </html>
