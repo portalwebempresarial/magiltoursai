@@ -94,8 +94,23 @@
 
         .item-1 { grid-column: span 2; grid-row: span 2; background-image: url('POST%201.png'); }
         .item-2 { grid-column: span 2; background-image: url('POST%202.png'); }
-        .item-3 { grid-column: span 1; background-image: url('POST%203.png'); }
-        .item-4 { grid-column: span 1; background-image: url('PHOTO-2026-09-07-10-47-22.jpg'); }
+        .item-3 { grid-column: span 1; background: linear-gradient(135deg, #004e89, #00a8e8); }
+        .item-4 { grid-column: span 1; background: linear-gradient(135deg, #00a8e8, #1d3557); }
+
+
+        .services-list {
+            max-width: 1100px; margin: 40px auto 0; display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; padding: 0 20px;
+        }
+        .service-card {
+            background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            color: var(--texto-oscuro);
+        }
+        .service-card h3 { font-size: 1.15rem; margin-bottom: 6px; color: var(--azul-profundo); }
+        .service-card p { font-size: 0.9rem; margin-bottom: 8px; }
+        .service-card ul { font-size: 0.88rem; padding-left: 18px; margin-bottom: 8px; }
+        .service-card .precio { font-weight: 800; color: var(--azul-profundo); font-size: 0.95rem; }
+        .service-card .consultar { font-weight: 800; color: #b26a00; font-size: 0.95rem; }
 
         .price-tag {
             background: var(--amarillo-boton); color: #000; padding: 6px 12px;
@@ -275,6 +290,84 @@
                     <span class="price-tag">RESERVA YA</span>
                 </div>
             </button>
+        </div>
+
+        <div class="services-list">
+            <div class="service-card">
+                <h3>🛥️ Pontón Exclusivo</h3>
+                <p>Recorrido de 6 a 7 horas: Acuario, Haynes Cay, Palito, Rocky Cay y manglares. Solo 14 o 15 cupos por salida.</p>
+                <span class="consultar">Precio: consultar</span>
+            </div>
+            <div class="service-card">
+                <h3>🌅 Amanecer en el Mar</h3>
+                <p>Todos los días, de 5:00 a 8:30 am. Incluye transporte de recogida, caretas de vidrio y snack viajero. No incluye regreso al hotel.</p>
+                <ul>
+                    <li>Velero: $180.000 por persona</li>
+                    <li>Pontón: $130.000 por persona</li>
+                    <li>Lancha: $110.000 por persona</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>🤿 Buceo</h3>
+                <p>Sin experiencia previa. Incluye transporte de ida y regreso desde tu hotel.</p>
+                <span class="precio">$100.000 por persona</span>
+            </div>
+            <div class="service-card">
+                <h3>🌊 Combo Buceo + Pontón</h3>
+                <p>Dos experiencias en un solo día: buceo con teoría, charla de seguridad y equipo incluido, y pontón colectivo.</p>
+                <span class="consultar">Precio: consultar</span>
+            </div>
+            <div class="service-card">
+                <h3>🚌 Chiva Rumbera</h3>
+                <p>Salidas a las 9:00 am o 2:00 pm. Duración aproximada de 3 horas y 45 minutos, con guía local. Paradas: Casa Museo Isleña, Cueva de Morgan o Museo The Persistence, West View y Hoyo Soplador.</p>
+                <ul>
+                    <li>Casa Museo Isleña: $20.000 pp (entrada)</li>
+                    <li>Cueva de Morgan: $30.000 pp (solo mañana)</li>
+                    <li>Museo The Persistence: $20.000 pp (solo tarde)</li>
+                    <li>West View: $10.000 pp (entrada)</li>
+                </ul>
+                <span class="consultar">Tarifa del tour: consultar</span>
+            </div>
+            <div class="service-card">
+                <h3>🚂 Trensito</h3>
+                <p>Recorrido por la isla en tren turístico, con paradas en los principales atractivos. Salidas a las 9:00 am (regreso 1:00 pm) y 2:30 pm (regreso 6:30 pm). Desde los 4 años pagan.</p>
+                <span class="precio">$75.000 por persona</span>
+            </div>
+            <div class="service-card">
+                <h3>🎉 Yate Rumba</h3>
+                <p>Paseo nocturno por la bahía con DJ en vivo, animación y barra libre de cócteles, refrescos y jugos. Salida 7:30 pm, regreso 11:00 pm.</p>
+                <span class="consultar">Precio: consultar</span>
+            </div>
+            <div class="service-card">
+                <h3>🪂 Parasail</h3>
+                <p>Vuela sobre el mar de los 7 colores. Horarios: 9:00 am, 11:00 am, 2:00 pm y 4:00 pm.</p>
+                <span class="consultar">Precio: consultar</span>
+            </div>
+            <div class="service-card">
+                <h3>🛵 Moto Eléctrica</h3>
+                <p>Rápida y ágil para 1 o 2 personas. Horario de 9:00 am a 6:00 pm. Se entrega y devuelve tanqueada.</p>
+                <ul>
+                    <li>Por el día: $100.000</li>
+                    <li>24 horas: $130.000</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>🛺 Carrito Eléctrico</h3>
+                <p>Hasta 3 personas, sin licencia. Una vuelta completa a la isla, parando donde quieras. Horario de 9:00 am a 6:00 pm.</p>
+                <ul>
+                    <li>Modelo sencillo: $180.000</li>
+                    <li>Modelo grande: $210.000</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>🛺 Mula</h3>
+                <p>Para 2 a 6 personas, ideal para recorrer toda la isla en familia o con amigos. Requiere licencia de conducción de quien la maneje.</p>
+                <ul>
+                    <li>Pequeña (2 personas): $300.000 por día</li>
+                    <li>Mediana (3 a 5 personas): $300.000 a $350.000 por día</li>
+                    <li>Grande (3 a 6 personas): $350.000 a $430.000 por día</li>
+                </ul>
+            </div>
         </div>
     </section>
 
