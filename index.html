@@ -112,6 +112,15 @@
         .service-card .precio { font-weight: 800; color: var(--azul-profundo); font-size: 0.95rem; }
         .service-card .consultar { font-weight: 800; color: #b26a00; font-size: 0.95rem; }
 
+        .service-card .precio-linea { font-weight: 800; color: var(--azul-profundo); margin: 6px 0 10px; }
+        .service-card .aclaracion { font-size: 0.82rem; color: #5b6d82; margin-top: 8px; }
+        .service-card .btn-reservar { margin-top: 12px; background: var(--amarillo-boton); color: #000; border: none; border-radius: 10px; padding: 10px 14px; font-weight: 800; cursor: pointer; font-family: inherit; }
+        .service-media { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
+        .service-media button { position: relative; padding: 0; border: none; border-radius: 10px; overflow: hidden; cursor: pointer; aspect-ratio: 1/1; background: #e6eef5; }
+        .service-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .service-media .play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.6rem; background: rgba(0,0,0,0.25); }
+        .service-media .vacio { grid-column: 1 / -1; font-size: 0.85rem; color: #5b6d82; }
+        .lightbox iframe { width: min(95vw, 900px); height: min(70vh, 506px); border: none; border-radius: 14px; background: #000; }
         .price-tag {
             background: var(--amarillo-boton); color: #000; padding: 6px 12px;
             border-radius: 10px; font-weight: 800; font-size: 0.85rem;
@@ -292,95 +301,12 @@
             </button>
         </div>
 
-        <div class="services-list">
-            <div class="service-card">
-                <h3>🛥️ Pontón Exclusivo</h3>
-                <p>Recorrido de 6 a 7 horas: Acuario, Haynes Cay, Palito, Rocky Cay y manglares. Solo 14 o 15 cupos por salida.</p>
-                <span class="consultar">Precio: consultar</span>
-            </div>
-            <div class="service-card">
-                <h3>🌅 Amanecer en el Mar</h3>
-                <p>Todos los días, de 5:00 a 8:30 am. Incluye transporte de recogida, caretas de vidrio y snack viajero. No incluye regreso al hotel.</p>
-                <ul>
-                    <li>Velero: $180.000 por persona</li>
-                    <li>Pontón: $130.000 por persona</li>
-                    <li>Lancha: $110.000 por persona</li>
-                </ul>
-            </div>
-            <div class="service-card">
-                <h3>🤿 Buceo</h3>
-                <p>Sin experiencia previa. Incluye transporte de ida y regreso desde tu hotel.</p>
-                <span class="precio">$100.000 por persona</span>
-            </div>
-            <div class="service-card">
-                <h3>🌊 Combo Buceo + Pontón</h3>
-                <p>Dos experiencias en un solo día: buceo con teoría, charla de seguridad y equipo incluido, y pontón colectivo.</p>
-                <span class="consultar">Precio: consultar</span>
-            </div>
-            <div class="service-card">
-                <h3>🚌 Chiva Rumbera</h3>
-                <p>Salidas a las 9:00 am o 2:00 pm. Duración aproximada de 3 horas y 45 minutos, con guía local. Paradas: Casa Museo Isleña, Cueva de Morgan o Museo The Persistence, West View y Hoyo Soplador.</p>
-                <ul>
-                    <li>Casa Museo Isleña: $20.000 pp (entrada)</li>
-                    <li>Cueva de Morgan: $30.000 pp (solo mañana)</li>
-                    <li>Museo The Persistence: $20.000 pp (solo tarde)</li>
-                    <li>West View: $10.000 pp (entrada)</li>
-                </ul>
-                <span class="consultar">Tarifa del tour: consultar</span>
-            </div>
-            <div class="service-card">
-                <h3>🚂 Trensito</h3>
-                <p>Recorrido por la isla en tren turístico, con paradas en los principales atractivos. Salidas a las 9:00 am (regreso 1:00 pm) y 2:30 pm (regreso 6:30 pm). Desde los 4 años pagan.</p>
-                <span class="precio">$75.000 por persona</span>
-            </div>
-            <div class="service-card">
-                <h3>🎉 Yate Rumba</h3>
-                <p>Paseo nocturno por la bahía con DJ en vivo, animación y barra libre de cócteles, refrescos y jugos. Salida 7:30 pm, regreso 11:00 pm.</p>
-                <span class="consultar">Precio: consultar</span>
-            </div>
-            <div class="service-card">
-                <h3>🪂 Parasail</h3>
-                <p>Vuela sobre el mar de los 7 colores. Horarios: 9:00 am, 11:00 am, 2:00 pm y 4:00 pm.</p>
-                <span class="consultar">Precio: consultar</span>
-            </div>
-            <div class="service-card">
-                <h3>🛵 Moto Eléctrica</h3>
-                <p>Rápida y ágil para 1 o 2 personas. Horario de 9:00 am a 6:00 pm. Se entrega y devuelve tanqueada.</p>
-                <ul>
-                    <li>Por el día: $100.000</li>
-                    <li>24 horas: $130.000</li>
-                </ul>
-            </div>
-            <div class="service-card">
-                <h3>🛺 Carrito Eléctrico</h3>
-                <p>Hasta 3 personas, sin licencia. Una vuelta completa a la isla, parando donde quieras. Horario de 9:00 am a 6:00 pm.</p>
-                <ul>
-                    <li>Modelo sencillo: $180.000</li>
-                    <li>Modelo grande: $210.000</li>
-                </ul>
-            </div>
-            <div class="service-card">
-                <h3>🛺 Mula</h3>
-                <p>Para 2 a 6 personas, ideal para recorrer toda la isla en familia o con amigos. Requiere licencia de conducción de quien la maneje.</p>
-                <ul>
-                    <li>Pequeña (2 personas): $300.000 por día</li>
-                    <li>Mediana (3 a 5 personas): $300.000 a $350.000 por día</li>
-                    <li>Grande (3 a 6 personas): $350.000 a $430.000 por día</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- GALERÍA: solo imágenes tomadas de una carpeta de Drive; sin rutas ni enlaces visibles -->
-    <section class="drive-gallery" id="galeria">
-        <span class="cursiva">Actualizado en Tiempo Real</span>
-        <h2 class="section-title">GALERÍA MAGIL TOUR</h2>
-        <p class="gallery-status" id="gallery-status">Cargando fotos…</p>
-        <div class="photo-grid" id="photo-grid"></div>
+        <div class="services-list" id="servicios-list"></div>
     </section>
 
     <div class="lightbox" id="lightbox" onclick="cerrarFoto()">
         <img id="lightbox-img" alt="Foto de Magil Tour San Andrés">
+        <iframe id="lightbox-video" allow="autoplay" style="display:none"></iframe>
     </div>
 
     <section class="how-to-book">
@@ -497,66 +423,267 @@
             cerrarModal();
         }
 
-        /* ===== GALERÍA DESDE GOOGLE DRIVE (solo imágenes) ===== */
-        // Reemplaza con tu API key de Google Cloud (restringida a la API de Drive y a tu dominio).
-        const DRIVE_API_KEY = 'PEGA_AQUI_TU_API_KEY';
-        // Carpeta compartida como "Cualquiera con el enlace - Lector".
-        const DRIVE_FOLDER_ID = '1V9aXRx5vlG9OYKWB6hwgECi09IXlWW5m';
+        /* ===== SERVICIOS: copys, precios y media tomados de Drive (IDs públicos "cualquiera con el enlace") ===== */
+        const IMG = (id) => ({ tipo: 'img', id });
+        const VID = (id) => ({ tipo: 'video', id });
 
-        async function cargarGaleria() {
-            const grid = document.getElementById('photo-grid');
-            const estado = document.getElementById('gallery-status');
-            const fotos = [];
-            let pageToken = '';
-
-            try {
-                do {
-                    const params = new URLSearchParams({
-                        q: `'${DRIVE_FOLDER_ID}' in parents and mimeType contains 'image/' and trashed = false`,
-                        fields: 'nextPageToken,files(id)',
-                        pageSize: '200',
-                        orderBy: 'createdTime desc',
-                        key: DRIVE_API_KEY
-                    });
-                    if (pageToken) params.set('pageToken', pageToken);
-
-                    const res = await fetch(`https://www.googleapis.com/drive/v3/files?${params}`);
-                    if (!res.ok) throw new Error('Respuesta no válida');
-                    const data = await res.json();
-                    fotos.push(...(data.files || []));
-                    pageToken = data.nextPageToken || '';
-                } while (pageToken);
-            } catch (err) {
-                estado.textContent = 'La galería no está disponible en este momento. ¡Escríbenos por WhatsApp para ver las fotos!';
-                return;
+        const SERVICIOS = [
+            {
+                nombre: 'Pontón Exclusivo', icono: '🛥️', tour: 'Pontón Exclusivo',
+                precio: 'Precio: consultar',
+                resumen: 'Súper paseo en pontón por el mar de los 7 colores. Duración de 6 a 7 horas, con 14 o 15 cupos por salida.',
+                incluye: [
+                    'Acuario + Haynes Cay (~3 h): snorkel, avistamiento de mantarrayas y puente flotante.',
+                    'Palito, mar de los 7 colores (~1 h): aguas turquesas, piscina natural y caminar sobre el mar.',
+                    'Rocky Cay / San Luis (~2 h): famoso barco encallado, playa de arena blanca, nadar y descansar.',
+                    'Tour bahía + manglares (~30 min): recorrido panorámico.'
+                ],
+                recomendaciones: 'Zapatos de mar, bloqueador solar, toalla y bebidas o snacks.',
+                media: [IMG('1Gb-VzEHnMPq6x-b5v1MIREjk7Sl6vW8C'), IMG('1BtlJKg6Lqdvst41T47uB4TVtnS3qz6DU'), VID('1SMkJ3CjQbDBmpQylxQJr0rDCMd5VLiA-'), VID('14ORHzG08W0VXW2IRVc-fGOvO6YG3wBmu')]
+            },
+            {
+                nombre: 'Amanecer en el Mar', icono: '🌅', tour: 'Amanecer en el Mar',
+                precio: 'Velero $180.000 · Pontón $130.000 · Lancha $110.000 (por persona)',
+                resumen: 'Todos los días, de 5:00 a 8:30 am. Snorkel detrás del Acuario, con peces, corales, anémonas, rayas y tiburones.',
+                incluye: [
+                    'Transporte de recogida (desde las 4:30 am aprox., según el hospedaje).',
+                    'Caretas de vidrio para snorkel.',
+                    'Snack viajero: sánduche, jugo y café.'
+                ],
+                noIncluye: 'Transporte de regreso al hotel. Paquete de fotos o videos (opcional).',
+                media: []
+            },
+            {
+                nombre: 'Mini curso de Buceo', icono: '🤿', tour: 'Buceo en San Andrés',
+                precio: '$100.000 por persona (incluye transporte de ida y regreso desde tu hotel)',
+                resumen: 'Sin experiencia previa. Duración total de 3 horas y 30 minutos. Salidas: 8:00 am, 11:00 am y 1:30 pm.',
+                incluye: [
+                    'Clase teórica rápida: seguridad y señales básicas.',
+                    'Práctica en aguas tranquilas (hasta 3 m).',
+                    '1 inmersión guiada de 35 a 40 min (hasta 8 m), con peces coloridos, corales y vida marina.',
+                    'Equipo completo de buceo, seguro de actividad y certificado de participación.',
+                    'Instructor certificado todo el tiempo.',
+                    'Traslado de hotel a la escuela y regreso a tu hotel.'
+                ],
+                recomendaciones: 'Traje de baño, bloqueador biodegradable y toalla.',
+                aclaracion: 'Obligatorio: no volar 18 horas después de bucear. Edad mínima: 10 años.',
+                media: [VID('1ztvxis3z_qk1-oXhYmq5BK_VXzsqi7cy')]
+            },
+            {
+                nombre: 'Combo Buceo + Pontón', icono: '🌊', tour: 'Combo Buceo + Pontón',
+                precio: 'Precio: consultar',
+                resumen: '¡Dos experiencias en un solo día! Teoría, plática, equipo completo e inmersión, más pontón colectivo. Todo incluido.',
+                incluye: [
+                    'Buceo: teoría paso a paso, charla de seguridad, equipo completo (tanque, máscara, aletas y chaleco) e inmersión entre peces y corales.',
+                    'Pontón colectivo: Acuario Natural, Haynes Cay y puente flotante, Palito (mar de los 7 colores), manglares, tour por la bahía, y Rocky Cay con la playa de San Luis.'
+                ],
+                aclaracion: 'Cupos limitados.',
+                media: []
+            },
+            {
+                nombre: 'Combo Buceo + Parasail', icono: '🪂', tour: 'Combo Buceo + Parasail',
+                precio: 'Precio: consultar',
+                resumen: 'Buceo y parasail en el mar de los 7 colores. Duración total aproximada de 3 horas y 30 minutos.',
+                incluye: [
+                    'Buceo: clases de teoría y práctica, instructor y equipo incluidos, con unos 45 minutos de inmersión.',
+                    'Parasail: vuelo panorámico de 10 a 15 minutos en altura, con un recorrido aproximado de 2 horas y media.'
+                ],
+                aclaracion: 'Escríbenos para consultar disponibilidad y reservar.',
+                media: [IMG('1IJXD7gNdRcLFv-kLWa1jarxA9byuIQLY')]
+            },
+            {
+                nombre: 'Súper Combo 4 actividades', icono: '🌴', tour: 'Súper Combo 4 actividades',
+                precio: 'Precio: consultar',
+                resumen: 'Cuatro experiencias inolvidables en el mar de los 7 colores.',
+                incluye: [
+                    'Parasail: vuelo de unos 15 minutos, entre 10 y 120 metros de altura.',
+                    'Buceo: con instructor y equipo incluidos.',
+                    'Tour en pontón colectivo de 6 a 7 horas: Acuario y Haynes Cay (puente flotante, sujeto al clima), Palito, Rocky Cay y el barco encallado.',
+                    'Johnny Cay: parque regional con playas de arena blanca, palmeras y aguas cristalinas.'
+                ],
+                media: [IMG('1p10S62U-lBBQheudpj0Uc4JFXQ8Ny4df')]
+            },
+            {
+                nombre: 'Parasail', icono: '🪂', tour: 'Parasail',
+                precio: 'Precio: consultar',
+                resumen: 'Vuela sobre el mar de los 7 colores con equipo de seguridad y personal especializado. Vuelo de 15 a 20 minutos; duración total de unas 2 horas.',
+                horarios: 'Horarios: 9:00 am, 11:00 am, 2:00 pm y 4:00 pm.',
+                incluye: [
+                    'Recorrido en embarcación por la bahía.',
+                    'Vuelo en parasail con equipo de seguridad.',
+                    'Acompañamiento de guías y tripulación.'
+                ],
+                recomendaciones: 'Traje de baño, bloqueador solar, toalla y gafas de sol.',
+                restricciones: 'No apto para mujeres embarazadas, personas con miedo a las alturas, problemas cardíacos o vértigo. No se permite bajo efectos del alcohol o sustancias.',
+                aclaracion: 'No incluye fotos ni videos (servicio opcional con costo adicional).',
+                media: [VID('1l4AVAT_hSa_Cz2aDOftFpxRT_4klIBP8')]
+            },
+            {
+                nombre: 'Chiva Rumbera', icono: '🚌', tour: 'Chiva Rumbera',
+                precio: 'Tarifa del tour: consultar. Entradas por persona en cada parada.',
+                resumen: 'Recorrido lleno de alegría, música y cultura isleña a bordo de una chiva típica, con guía local. Duración aproximada de 3 horas y 45 minutos. Salidas a las 9:00 am o 2:00 pm.',
+                incluye: [
+                    'Casa Museo Isleña: $20.000 (tradición, cultura, dialecto creole y clases de danza típica; incluye guía y servicio de baño).',
+                    'Cueva de Morgan: $30.000 (cueva con temática pirata; solo horario de la mañana).',
+                    'Museo The Persistence: $20.000 (experiencia pirata con guía, utilería y fotos; solo horario de la tarde).',
+                    'Piscinita West View: $10.000 (tobogán y trampolín; alquiler directo de caretas y chalecos).',
+                    'Hoyo Soplador: avistamiento.'
+                ],
+                media: []
+            },
+            {
+                nombre: 'Trensito', icono: '🚂', tour: 'Trensito',
+                precio: '$75.000 por persona',
+                resumen: 'Recorrido por la isla en tren turístico, con paradas en los atractivos más representativos. Ideal para toda la familia.',
+                horarios: 'Salidas: 9:00 am (regreso 1:00 pm) y 2:30 pm (regreso 6:30 pm).',
+                incluye: [
+                    'Paradas: Casa Museo Isleña, Letras I LOVE SAI, West View, Calle de las Palmeras, Playa Charquitos y Hoyo Soplador.',
+                    'Desde los 4 años pagan. Los niños menores van cargados.'
+                ],
+                media: []
+            },
+            {
+                nombre: 'Yate Rumba', icono: '🎉', tour: 'Yate Rumba',
+                precio: 'Precio: consultar (por persona)',
+                resumen: 'La discoteca flotante más divertida de la isla: paseo nocturno por la bahía bajo las estrellas.',
+                horarios: 'Encuentro 7:00 pm en el muelle Toninos Marina · Salida 7:30 pm · Regreso 11:00 pm.',
+                incluye: [
+                    'Paseo completo en yate por la bahía.',
+                    'DJ profesional y animador todo el recorrido.',
+                    'Barra libre: cócteles con ron, aguardiente y vodka, refrescos y jugos.',
+                    'Acceso a todas las áreas y pista de baile.'
+                ],
+                noIncluye: 'Alimentación o asados. Cerveza, cócteles con crema o licores importados. Transporte ida y regreso al muelle. Impuesto de muelle ni propinas.',
+                recomendaciones: 'Ropa cómoda y colorida.',
+                media: []
+            },
+            {
+                nombre: 'Carrito Eléctrico', icono: '🛺', tour: 'Carrito Eléctrico',
+                precio: 'Modelo sencillo: $180.000 · Modelo grande: $210.000',
+                resumen: 'Recorre la isla a tu ritmo: una vuelta completa, parando donde quieras en miradores y playas.',
+                incluye: [
+                    'Hasta 3 personas.',
+                    'No necesita licencia para manejarlo.',
+                    'Horario de 9:00 am a 6:00 pm. Se entrega cargado y se devuelve a las 6:00 pm.'
+                ],
+                media: []
+            },
+            {
+                nombre: 'Moto Eléctrica', icono: '🛵', tour: 'Moto Eléctrica',
+                precio: '$100.000 el día (24 horas: $130.000)',
+                resumen: 'Rápida y ágil, ideal para recorrer la isla a tu ritmo.',
+                incluye: [
+                    'Para 1 o 2 personas.',
+                    'Horario de 9:00 am a 6:00 pm.',
+                    'Se entrega y devuelve tanqueada.'
+                ],
+                media: []
+            },
+            {
+                nombre: 'Mulas', icono: '🛺', tour: 'Mulas',
+                precio: 'De $300.000 a $430.000 por día, según modelo',
+                resumen: 'Ideal para recorrer toda la isla en familia o con amigos.',
+                incluye: [
+                    'Mula pequeña: 2 personas, $300.000 por día.',
+                    'Mula mediana: 3 a 5 personas, $300.000 a $350.000 por día.',
+                    'Mula grande: 3 a 6 personas, $350.000 a $430.000 por día.'
+                ],
+                aclaracion: 'Las tarifas varían según la temporada y la capacidad del vehículo. Requiere licencia de conducción de quien la maneje.',
+                media: [IMG('1IczzEDJm02yjUMV91sbKZjCym9F5JVaF'), IMG('10a8KphG-RoTebKF7wYNUZRiru9k9CWJ9'), IMG('1-yFoO0-6YB5pXXws82Nek73lWMPaJ4JG'), IMG('1BV5h-97SFNa11H_bn1pim9D0tTtea9f0'), IMG('1VqwggC_s-e7eNJZmsdIqKoz452rh1PvM'), IMG('1QxJFrqAIIQN8h5iE9CsLH3wb8Mj_BIjT'), VID('1JIGkKtDCd0OHfPqpQsfCqoy65wUz7bUr')]
             }
+        ];
 
-            if (!fotos.length) {
-                estado.textContent = 'Pronto subiremos nuevas fotos.';
-                return;
-            }
-
-            estado.textContent = '';
-            fotos.forEach((foto) => {
-                const img = document.createElement('img');
-                img.src = `https://drive.google.com/thumbnail?id=${foto.id}&sz=w800`;
-                img.alt = 'Foto de Magil Tour San Andrés';
-                img.loading = 'lazy';
-                img.addEventListener('click', () => abrirFoto(`https://drive.google.com/thumbnail?id=${foto.id}&sz=w1600`));
-                grid.appendChild(img);
-            });
+        function crearLista(items) {
+            const ul = document.createElement('ul');
+            items.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+            return ul;
         }
 
-        function abrirFoto(src) {
-            document.getElementById('lightbox-img').src = src;
+        function crearLinea(texto, clase = 'aclaracion') {
+            const p = document.createElement('p');
+            p.className = clase;
+            p.textContent = texto;
+            return p;
+        }
+
+        function abrirMedia(m) {
+            if (m.tipo === 'video') {
+                const frame = document.getElementById('lightbox-video');
+                frame.src = `https://drive.google.com/file/d/${m.id}/preview`;
+                frame.style.display = 'block';
+                document.getElementById('lightbox-img').style.display = 'none';
+            } else {
+                document.getElementById('lightbox-img').src = `https://drive.google.com/thumbnail?id=${m.id}&sz=w1600`;
+                document.getElementById('lightbox-img').style.display = 'block';
+                document.getElementById('lightbox-video').style.display = 'none';
+            }
             document.getElementById('lightbox').classList.add('active');
         }
 
         function cerrarFoto() {
             document.getElementById('lightbox').classList.remove('active');
+            document.getElementById('lightbox-video').src = '';
         }
 
-        cargarGaleria();
+        function renderServicios() {
+            const cont = document.getElementById('servicios-list');
+            SERVICIOS.forEach((srv) => {
+                const card = document.createElement('div');
+                card.className = 'service-card service-detail';
+
+                const h3 = document.createElement('h3');
+                h3.textContent = `${srv.icono} ${srv.nombre}`;
+                card.appendChild(h3);
+
+                card.appendChild(crearLinea(srv.precio, 'precio-linea'));
+                if (srv.resumen) card.appendChild(crearLinea(srv.resumen, 'resumen'));
+                if (srv.horarios) card.appendChild(crearLinea(srv.horarios, 'resumen'));
+                if (srv.incluye) card.appendChild(crearLista(srv.incluye));
+                if (srv.restricciones) card.appendChild(crearLinea('Restricciones: ' + srv.restricciones));
+                if (srv.recomendaciones) card.appendChild(crearLinea('Recomendaciones: ' + srv.recomendaciones));
+                if (srv.noIncluye) card.appendChild(crearLinea('No incluye: ' + srv.noIncluye));
+                if (srv.aclaracion) card.appendChild(crearLinea(srv.aclaracion));
+
+                const media = document.createElement('div');
+                media.className = 'service-media';
+                if (!srv.media.length) {
+                    const vacio = document.createElement('span');
+                    vacio.className = 'vacio';
+                    vacio.textContent = 'Fotos y videos próximamente.';
+                    media.appendChild(vacio);
+                }
+                srv.media.forEach((m) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.setAttribute('aria-label', `Ver ${m.tipo === 'video' ? 'video' : 'foto'} de ${srv.nombre}`);
+                    const img = document.createElement('img');
+                    img.src = `https://drive.google.com/thumbnail?id=${m.id}&sz=w400`;
+                    img.alt = `${srv.nombre} - Magil Tour San Andrés`;
+                    img.loading = 'lazy';
+                    b.appendChild(img);
+                    if (m.tipo === 'video') {
+                        const play = document.createElement('span');
+                        play.className = 'play';
+                        play.textContent = '▶';
+                        b.appendChild(play);
+                    }
+                    b.addEventListener('click', () => abrirMedia(m));
+                    media.appendChild(b);
+                });
+                card.appendChild(media);
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn-reservar';
+                btn.textContent = 'Reservar este tour';
+                btn.addEventListener('click', () => abrirReserva(srv.tour));
+                card.appendChild(btn);
+
+                cont.appendChild(card);
+            });
+        }
+
+        renderServicios();
 
         document.getElementById('reserva-modal').addEventListener('click', (e) => {
             if (e.target.id === 'reserva-modal') cerrarModal();
