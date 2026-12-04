@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magil Tour | San Andrés</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --azul-profundo: #004e89;
+            --azul-caribe: #00a8e8;
+            --amarillo-boton: #ffbe0b;
+            --blanco: #ffffff;
+            --texto-oscuro: #1d3557;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--texto-oscuro); background-color: #f8f9fa; overflow-x: hidden; }
+        h1, h2, h3 { text-transform: uppercase; }
+        .cursiva { font-family: 'Caveat', cursive; text-transform: none; color: var(--azul-caribe); font-size: 2.5rem; display: block; margin-bottom: -10px; }
+
+        .btn {
+            background-color: var(--amarillo-boton); color: #000; font-weight: 900;
+            padding: 15px 30px; border: none; border-radius: 50px; cursor: pointer;
+            text-transform: uppercase; font-size: 1rem; transition: all 0.3s ease;
+            text-decoration: none; display: inline-block; box-shadow: 0 4px 15px rgba(255, 190, 11, 0.4);
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(255, 190, 11, 0.6); }
+
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 18px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+            z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .logo { font-size: 1.8rem; font-weight: 900; color: var(--azul-profundo); }
+        .logo span { color: var(--azul-caribe); }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; position: relative; padding: 110px 20px 60px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: var(--blanco); overflow: hidden;
+        }
+        .hero video {
+            position: absolute; top: 50%; left: 50%;
+            min-width: 100%; min-height: 100%;
+            width: auto; height: auto; z-index: -2;
+            transform: translate(-50%, -50%); object-fit: cover;
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(rgba(0, 78, 137, 0.6), rgba(0, 168, 232, 0.4));
+            z-index: -1;
+        }
+        .hero h1 { font-size: 4.5rem; font-weight: 900; line-height: 1; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero .cursiva { color: var(--blanco); font-size: 3.5rem; margin-bottom: 10px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+
+        .booking-widget {
+            background: var(--blanco); padding: 15px; border-radius: 50px;
+            display: flex; gap: 15px; margin-top: 40px; align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); flex-wrap: wrap; justify-content: center;
+        }
+        .booking-widget select, .booking-widget input {
+            padding: 12px 20px; border: 1px solid #ddd; border-radius: 30px;
+            font-family: inherit; font-size: 1rem; outline: none; color: var(--texto-oscuro);
+        }
+
+        /* BENTO GRID */
+        .tours-section { padding: 80px 5%; max-width: 1200px; margin: auto; }
+        .section-title { text-align: center; font-size: 2.5rem; color: var(--azul-profundo); margin-bottom: 40px; }
+
+        .bento-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 20px;
+        }
+        .bento-item {
+            position: relative; border-radius: 20px; overflow: hidden;
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: flex-end; padding: 20px;
+            color: var(--blanco); transition: transform 0.3s; text-decoration: none;
+            cursor: pointer; border: none; text-align: left; font-family: inherit;
+        }
+        .bento-item::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.82), transparent 65%); z-index: 1;
+        }
+        .bento-item:hover { transform: scale(1.02); }
+        .bento-content { position: relative; z-index: 2; }
+        .bento-content h3 { font-size: 1.4rem; margin-bottom: 5px; }
+        .bento-content p { font-size: 0.9rem; opacity: 0.92; }
+
+        .item-1 { grid-column: span 2; grid-row: span 2; background-image: url('POST%201.png'); }
+        .item-2 { grid-column: span 2; background-image: url('POST%202.png'); }
+        .item-3 { grid-column: span 1; background: linear-gradient(135deg, #004e89, #00a8e8); }
+        .item-4 { grid-column: span 1; background: linear-gradient(135deg, #00a8e8, #1d3557); }
+
+
+        .services-list {
+            max-width: 1100px; margin: 40px auto 0; display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; padding: 0 20px;
+        }
+        .service-card {
+            background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            color: var(--texto-oscuro);
+        }
+        .service-card h3 { font-size: 1.15rem; margin-bottom: 6px; color: var(--azul-profundo); }
+        .service-card p { font-size: 0.9rem; margin-bottom: 8px; }
+        .service-card ul { font-size: 0.88rem; padding-left: 18px; margin-bottom: 8px; }
+        .service-card .precio { font-weight: 800; color: var(--azul-profundo); font-size: 0.95rem; }
+        .service-card .consultar { font-weight: 800; color: #b26a00; font-size: 0.95rem; }
+
+        .service-card .precio-linea { font-weight: 800; color: var(--azul-profundo); margin: 6px 0 10px; }
+        .service-card .aclaracion { font-size: 0.82rem; color: #5b6d82; margin-top: 8px; }
+        .service-card .btn-reservar { margin-top: 12px; background: var(--amarillo-boton); color: #000; border: none; border-radius: 10px; padding: 10px 14px; font-weight: 800; cursor: pointer; font-family: inherit; }
+        .service-media { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
+        .service-media button { position: relative; padding: 0; border: none; border-radius: 10px; overflow: hidden; cursor: pointer; aspect-ratio: 1/1; background: #e6eef5; }
+        .service-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .service-media .play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.6rem; background: rgba(0,0,0,0.25); }
+        .service-media .vacio { grid-column: 1 / -1; font-size: 0.85rem; color: #5b6d82; }
+        .lightbox iframe { width: min(95vw, 900px); height: min(70vh, 506px); border: none; border-radius: 14px; background: #000; }
+.service-card .btn-ver { display: inline-block; margin-top: 10px; margin-left: 8px; color: var(--azul-profundo); font-weight: 800; text-decoration: underline; }
+        .pagina-servicio .bento-grid, .pagina-servicio .hero, .pagina-servicio .how-to-book { display: none !important; }
+        .pagina-servicio .services-list { grid-template-columns: minmax(280px, 620px); justify-content: center; }
+        .price-tag {
+            background: var(--amarillo-boton); color: #000; padding: 6px 12px;
+            border-radius: 10px; font-weight: 800; font-size: 0.85rem;
+            display: inline-block; margin-top: 10px;
+        }
+
+        /* GALERÍA AUTOMÁTICA DESDE GOOGLE DRIVE */
+        .drive-gallery { background-color: var(--blanco); padding: 80px 5%; text-align: center; }
+        .drive-frame-wrapper {
+            max-width: 1200px; margin: 0 auto; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 78, 137, 0.12); border: 2px solid #e6f2fa;
+            background: #fff;
+        }
+        .gallery-status { color: #5b6d82; font-size: 0.95rem; margin-bottom: 24px; }
+        .photo-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px;
+        }
+        .photo-grid img {
+            width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px;
+            cursor: zoom-in; transition: transform 0.25s; box-shadow: 0 6px 18px rgba(0, 78, 137, 0.1);
+        }
+        .photo-grid img:hover { transform: scale(1.03); }
+
+        .lightbox {
+            position: fixed; inset: 0; background: rgba(0, 20, 40, 0.92);
+            display: none; justify-content: center; align-items: center; z-index: 3000; padding: 20px; cursor: zoom-out;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 14px; }
+
+        /* CÓMO PAGAR */
+        .how-to-book { background-color: var(--azul-profundo); color: var(--blanco); padding: 80px 5%; text-align: center; }
+        .how-to-book h2 { color: var(--blanco); margin-bottom: 50px; font-size: 2.2rem; }
+        .steps-container { display: flex; justify-content: space-around; max-width: 1000px; margin: auto; gap: 30px; }
+        .step { flex: 1; }
+        .step-icon {
+            width: 80px; height: 80px; background: var(--azul-caribe); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; margin: 0 auto 20px;
+            font-size: 2rem; color: var(--blanco); box-shadow: 0 0 0 10px rgba(0, 168, 232, 0.2);
+        }
+        .step h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--amarillo-boton); }
+        .step p { font-size: 0.95rem; line-height: 1.5; opacity: 0.9; }
+        .trust-badge {
+            margin-top: 40px; padding: 20px 30px; background: rgba(255,255,255,0.1);
+            border-radius: 15px; display: inline-block; border: 1px dashed rgba(255,255,255,0.5);
+        }
+
+        /* MODAL DE RESERVA */
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(0, 30, 60, 0.7);
+            backdrop-filter: blur(5px); display: none; justify-content: center;
+            align-items: center; z-index: 2000; padding: 20px;
+        }
+        .modal-backdrop.active { display: flex; }
+        .modal-box {
+            background: var(--blanco); color: var(--texto-oscuro); border-radius: 24px;
+            padding: 32px; max-width: 440px; width: 100%; position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        .modal-close {
+            position: absolute; top: 15px; right: 18px; background: none; border: none;
+            font-size: 1.6rem; cursor: pointer; color: #666;
+        }
+        .modal-box h3 { color: var(--azul-profundo); margin-bottom: 8px; }
+        .modal-box p { font-size: 0.9rem; margin-bottom: 18px; color: #555; }
+        .modal-box label { display: block; font-size: 0.85rem; font-weight: 700; margin: 10px 0 5px; }
+        .modal-box input, .modal-box select {
+            width: 100%; padding: 12px 14px; border: 1px solid #d0d7de;
+            border-radius: 12px; font-family: inherit; font-size: 0.95rem;
+        }
+        .modal-box .btn { width: 100%; margin-top: 20px; text-align: center; }
+
+        /* WHATSAPP */
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px; background-color: #25D366; color: white;
+            width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center;
+            align-items: center; font-size: 2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 100; transition: transform 0.3s; text-decoration: none;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        footer { background: #111; color: white; text-align: center; padding: 30px 20px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero .cursiva { font-size: 2.2rem; }
+            .booking-widget { border-radius: 20px; flex-direction: column; width: 100%; max-width: 380px; }
+            .booking-widget select, .booking-widget input, .booking-widget .btn { width: 100%; }
+            .bento-grid { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+            .item-1, .item-2, .item-3, .item-4 { grid-column: span 1; grid-row: span 1; }
+            .item-1 { grid-row: span 2; }
+            .steps-container { flex-direction: column; gap: 40px; }
+            .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        }
+    </style>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '208484532306646');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=208484532306646&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+<body class="pagina-servicio">
+
+    <nav>
+        <a href="../index.html" style="text-decoration:none;color:inherit"><div class="logo">MAGIL <span>TOUR</span></div></a>
+        <a href="../index.html#tours" class="btn">RESERVAR YA</a>
+    </nav>
+
+    <section class="tours-section" id="tours">
+        <span class="cursiva" style="text-align: center;">Nuestros Servicios</span>
+        <h2 class="section-title">ELIGE TU PRÓXIMA AVENTURA</h2>
+
+        <div class="bento-grid">
+            <button type="button" class="bento-item item-1" onclick="abrirReserva('Pontón Exclusivo')">
+                <div class="bento-content">
+                    <h3>🛥️ Pontón Exclusivo</h3>
+                    <p>Mar de los 7 colores, Acuario, Haynes Cay y Rocky Cay.</p>
+                    <span class="price-tag">RESERVA YA</span>
+                </div>
+            </button>
+            <button type="button" class="bento-item item-2" onclick="abrirReserva('Buceo en San Andrés')">
+                <div class="bento-content">
+                    <h3>🤿 Buceo en San Andrés</h3>
+                    <p>Deja tu experiencia en la isla en nuestras manos.</p>
+                    <span class="price-tag">Reserva 30% Anticipado</span>
+                </div>
+            </button>
+            <button type="button" class="bento-item item-3" onclick="abrirReserva('Chiva')">
+                <div class="bento-content">
+                    <h3>🚌 Chiva</h3>
+                    <span class="price-tag">RESERVA YA</span>
+                </div>
+            </button>
+            <button type="button" class="bento-item item-4" onclick="abrirReserva('Moto Eléctrica')">
+                <div class="bento-content">
+                    <h3>🛵 Moto Eléctrica</h3>
+                    <span class="price-tag">RESERVA YA</span>
+                </div>
+            </button>
+        </div>
+
+        <div class="services-list" id="servicios-list"></div>
+    </section>
+
+    <div class="lightbox" id="lightbox" onclick="cerrarFoto()">
+        <img id="lightbox-img" alt="Foto de Magil Tour San Andrés">
+        <iframe id="lightbox-video" allow="autoplay" style="display:none"></iframe>
+    </div>
+
+    <section class="how-to-book">
+        <h2>ASEGURA TU CUPO EN 3 SIMPLES PASOS 🌴</h2>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-icon"><i class="fas fa-mouse-pointer"></i></div>
+                <h3>1. ELIGE TU PARCHE</h3>
+                <p>Selecciona tu tour, fecha y número de personas directamente en nuestra web.</p>
+            </div>
+            <div class="step">
+                <div class="step-icon"><i class="fas fa-credit-card"></i></div>
+                <h3>2. PAGA 100% SEGURO</h3>
+                <p>Abona tu reserva por adelantado. Aceptamos PSE, Nequi, Daviplata y Tarjetas.</p>
+            </div>
+            <div class="step">
+                <div class="step-icon"><i class="fas fa-ticket-alt"></i></div>
+                <h3>3. RECIBE TU VOUCHER</h3>
+                <p>Tu ticket digital llega a tu WhatsApp al instante. ¡Cero filas en la isla!</p>
+            </div>
+        </div>
+
+        <div class="trust-badge">
+            <p>🔒 <strong>Pagos Procesados Seguros.</strong> PSE · Nequi · Daviplata · Tarjetas</p>
+        </div>
+    </section>
+
+    <!-- Modal de Reserva -->
+    <div class="modal-backdrop" id="reserva-modal">
+        <div class="modal-box">
+            <button class="modal-close" type="button" onclick="cerrarModal()">&times;</button>
+            <h3 id="modal-tour-title">Reservar Tour</h3>
+            <p>Completa estos datos para enviarte el link de pago anticipado y asegurar tu cupo.</p>
+
+            <label for="modal-date">Fecha del tour</label>
+            <input type="date" id="modal-date">
+
+            <label for="modal-people">Número de personas</label>
+            <input type="number" id="modal-people" min="1" value="2">
+
+            <label for="modal-payment">¿Cómo prefieres pagar?</label>
+            <select id="modal-payment">
+                <option value="PSE / Transferencia">PSE / Transferencia bancaria</option>
+                <option value="Nequi / Daviplata">Nequi / Daviplata</option>
+                <option value="Tarjeta de Crédito/Débito">Tarjeta de Crédito / Débito</option>
+            </select>
+
+            <button class="btn" type="button" onclick="confirmarReservaWhatsApp()">CONTINUAR AL PAGO</button>
+        </div>
+    </div>
+
+    <a href="https://wa.me/573022596474?text=Hola%20Magil%20Tour,%20quiero%20reservar%20un%20tour."
+       class="whatsapp-float" target="_blank" onclick="trackPixel('Contact', {content_name: 'WhatsApp Flotante'})">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <p>&copy; 2026 Magil Tour San Andrés. Todos los derechos reservados.</p>
+        <p style="font-size: 0.8rem; margin-top: 5px; opacity: 0.6;">Políticas de Reembolso y Cancelación aplicables.</p>
+    </footer>
+
+    <script>window.SERVICIO_SOLO = 'yate-rumba';</script>
+    <script>
+        const WHATSAPP_NUMBER = '573022596474';
+        let tourSeleccionado = '';
+
+        function trackPixel(eventName, params = {}) {
+            if (typeof fbq === 'function') {
+                fbq('track', eventName, params);
+            }
+        }
+
+        function buscarTour() {
+            const tour = document.getElementById('tour-select').value;
+            const date = document.getElementById('date-select').value;
+            const people = document.getElementById('people-select').value || '2';
+
+            if (!tour) {
+                alert('Por favor selecciona qué tour te interesa.');
+                return;
+            }
+
+            trackPixel('Search', { search_string: tour });
+            abrirReserva(tour, date, people);
+        }
+
+        function abrirReserva(nombreTour, fecha = '', personas = '2') {
+            tourSeleccionado = nombreTour;
+            document.getElementById('modal-tour-title').textContent = `Reservar: ${nombreTour}`;
+            document.getElementById('modal-date').value = fecha || document.getElementById('date-select').value || '';
+            document.getElementById('modal-people').value = personas || document.getElementById('people-select').value || '2';
+            document.getElementById('reserva-modal').classList.add('active');
+
+            trackPixel('InitiateCheckout', { content_name: nombreTour });
+        }
+
+        function cerrarModal() {
+            document.getElementById('reserva-modal').classList.remove('active');
+        }
+
+        function confirmarReservaWhatsApp() {
+            const fecha = document.getElementById('modal-date').value || 'Por definir';
+            const personas = document.getElementById('modal-people').value || '1';
+            const pago = document.getElementById('modal-payment').value;
+
+            const mensaje = `Hola Magil Tour 👋 Quiero reservar:\n` +
+                `• Tour: ${tourSeleccionado}\n` +
+                `• Fecha: ${fecha}\n` +
+                `• Personas: ${personas}\n` +
+                `• Método de pago anticipado: ${pago}\n\n` +
+                `¿Me envían el link o los datos para hacer el abono?`;
+
+            trackPixel('Lead', { content_name: tourSeleccionado });
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`, '_blank');
+            cerrarModal();
+        }
+
+        /* ===== SERVICIOS: copys, precios y media tomados de Drive (IDs públicos "cualquiera con el enlace") ===== */
+        const IMG = (id) => ({ tipo: 'img', id });
+        const VID = (id) => ({ tipo: 'video', id });
+
+        const SERVICIOS = [
+            {
+                nombre: 'Pontón Exclusivo', slug: 'ponton-exclusivo', icono: '🛥️', tour: 'Pontón Exclusivo',
+                precio: 'Precio: consultar',
+                resumen: 'Súper paseo en pontón por el mar de los 7 colores. Duración de 6 a 7 horas, con 14 o 15 cupos por salida.',
+                incluye: [
+                    'Acuario + Haynes Cay (~3 h): snorkel, avistamiento de mantarrayas y puente flotante.',
+                    'Palito, mar de los 7 colores (~1 h): aguas turquesas, piscina natural y caminar sobre el mar.',
+                    'Rocky Cay / San Luis (~2 h): famoso barco encallado, playa de arena blanca, nadar y descansar.',
+                    'Tour bahía + manglares (~30 min): recorrido panorámico.'
+                ],
+                recomendaciones: 'Zapatos de mar, bloqueador solar, toalla y bebidas o snacks.',
+                media: [IMG('1Gb-VzEHnMPq6x-b5v1MIREjk7Sl6vW8C'), IMG('1BtlJKg6Lqdvst41T47uB4TVtnS3qz6DU'), VID('1SMkJ3CjQbDBmpQylxQJr0rDCMd5VLiA-'), VID('14ORHzG08W0VXW2IRVc-fGOvO6YG3wBmu')]
+            },
+            {
+                nombre: 'Amanecer en el Mar', slug: 'amanecer-en-el-mar', icono: '🌅', tour: 'Amanecer en el Mar',
+                precio: 'Velero $180.000 · Pontón $130.000 · Lancha $110.000 (por persona)',
+                resumen: 'Todos los días, de 5:00 a 8:30 am. Snorkel detrás del Acuario, con peces, corales, anémonas, rayas y tiburones.',
+                incluye: [
+                    'Transporte de recogida (desde las 4:30 am aprox., según el hospedaje).',
+                    'Caretas de vidrio para snorkel.',
+                    'Snack viajero: sánduche, jugo y café.'
+                ],
+                noIncluye: 'Transporte de regreso al hotel. Paquete de fotos o videos (opcional).',
+                media: []
+            },
+            {
+                nombre: 'Mini curso de Buceo', slug: 'mini-curso-buceo', icono: '🤿', tour: 'Buceo en San Andrés',
+                precio: '$100.000 por persona (incluye transporte de ida y regreso desde tu hotel)',
+                resumen: 'Sin experiencia previa. Duración total de 3 horas y 30 minutos. Salidas: 8:00 am, 11:00 am y 1:30 pm.',
+                incluye: [
+                    'Clase teórica rápida: seguridad y señales básicas.',
+                    'Práctica en aguas tranquilas (hasta 3 m).',
+                    '1 inmersión guiada de 35 a 40 min (hasta 8 m), con peces coloridos, corales y vida marina.',
+                    'Equipo completo de buceo, seguro de actividad y certificado de participación.',
+                    'Instructor certificado todo el tiempo.',
+                    'Traslado de hotel a la escuela y regreso a tu hotel.'
+                ],
+                recomendaciones: 'Traje de baño, bloqueador biodegradable y toalla.',
+                aclaracion: 'Obligatorio: no volar 18 horas después de bucear. Edad mínima: 10 años.',
+                media: [VID('1ztvxis3z_qk1-oXhYmq5BK_VXzsqi7cy')]
+            },
+            {
+                nombre: 'Combo Buceo + Pontón', slug: 'combo-buceo-ponton', icono: '🌊', tour: 'Combo Buceo + Pontón',
+                precio: 'Precio: consultar',
+                resumen: '¡Dos experiencias en un solo día! Teoría, plática, equipo completo e inmersión, más pontón colectivo. Todo incluido.',
+                incluye: [
+                    'Buceo: teoría paso a paso, charla de seguridad, equipo completo (tanque, máscara, aletas y chaleco) e inmersión entre peces y corales.',
+                    'Pontón colectivo: Acuario Natural, Haynes Cay y puente flotante, Palito (mar de los 7 colores), manglares, tour por la bahía, y Rocky Cay con la playa de San Luis.'
+                ],
+                aclaracion: 'Cupos limitados.',
+                media: []
+            },
+            {
+                nombre: 'Combo Buceo + Parasail', slug: 'combo-buceo-parasail', icono: '🪂', tour: 'Combo Buceo + Parasail',
+                precio: 'Precio: consultar',
+                resumen: 'Buceo y parasail en el mar de los 7 colores. Duración total aproximada de 3 horas y 30 minutos.',
+                incluye: [
+                    'Buceo: clases de teoría y práctica, instructor y equipo incluidos, con unos 45 minutos de inmersión.',
+                    'Parasail: vuelo panorámico de 10 a 15 minutos en altura, con un recorrido aproximado de 2 horas y media.'
+                ],
+                aclaracion: 'Escríbenos para consultar disponibilidad y reservar.',
+                media: [IMG('1IJXD7gNdRcLFv-kLWa1jarxA9byuIQLY')]
+            },
+            {
+                nombre: 'Súper Combo 4 actividades', slug: 'super-combo-4-actividades', icono: '🌴', tour: 'Súper Combo 4 actividades',
+                precio: 'Precio: consultar',
+                resumen: 'Cuatro experiencias inolvidables en el mar de los 7 colores.',
+                incluye: [
+                    'Parasail: vuelo de unos 15 minutos, entre 10 y 120 metros de altura.',
+                    'Buceo: con instructor y equipo incluidos.',
+                    'Tour en pontón colectivo de 6 a 7 horas: Acuario y Haynes Cay (puente flotante, sujeto al clima), Palito, Rocky Cay y el barco encallado.',
+                    'Johnny Cay: parque regional con playas de arena blanca, palmeras y aguas cristalinas.'
+                ],
+                media: [IMG('1p10S62U-lBBQheudpj0Uc4JFXQ8Ny4df')]
+            },
+            {
+                nombre: 'Parasail', slug: 'parasail', icono: '🪂', tour: 'Parasail',
+                precio: 'Precio: consultar',
+                resumen: 'Vuela sobre el mar de los 7 colores con equipo de seguridad y personal especializado. Vuelo de 15 a 20 minutos; duración total de unas 2 horas.',
+                horarios: 'Horarios: 9:00 am, 11:00 am, 2:00 pm y 4:00 pm.',
+                incluye: [
+                    'Recorrido en embarcación por la bahía.',
+                    'Vuelo en parasail con equipo de seguridad.',
+                    'Acompañamiento de guías y tripulación.'
+                ],
+                recomendaciones: 'Traje de baño, bloqueador solar, toalla y gafas de sol.',
+                restricciones: 'No apto para mujeres embarazadas, personas con miedo a las alturas, problemas cardíacos o vértigo. No se permite bajo efectos del alcohol o sustancias.',
+                aclaracion: 'No incluye fotos ni videos (servicio opcional con costo adicional).',
+                media: [VID('1l4AVAT_hSa_Cz2aDOftFpxRT_4klIBP8')]
+            },
+            {
+                nombre: 'Chiva', slug: 'chiva', icono: '🚌', tour: 'Chiva',
+                precio: 'Tarifa del tour: consultar. Entradas por persona en cada parada.',
+                resumen: 'Recorrido lleno de alegría, música y cultura isleña a bordo de una chiva típica, con guía local. Duración aproximada de 3 horas y 45 minutos. Salidas a las 9:00 am o 2:00 pm.',
+                incluye: [
+                    'Casa Museo Isleña: $20.000 (tradición, cultura, dialecto creole y clases de danza típica; incluye guía y servicio de baño).',
+                    'Cueva de Morgan: $30.000 (cueva con temática pirata; solo horario de la mañana).',
+                    'Museo The Persistence: $20.000 (experiencia pirata con guía, utilería y fotos; solo horario de la tarde).',
+                    'Piscinita West View: $10.000 (tobogán y trampolín; alquiler directo de caretas y chalecos).',
+                    'Hoyo Soplador: avistamiento.'
+                ],
+                media: []
+            },
+            {
+                nombre: 'Trensito', slug: 'trensito', icono: '🚂', tour: 'Trensito',
+                precio: '$75.000 por persona',
+                resumen: 'Recorrido por la isla en tren turístico, con paradas en los atractivos más representativos. Ideal para toda la familia.',
+                horarios: 'Salidas: 9:00 am (regreso 1:00 pm) y 2:30 pm (regreso 6:30 pm).',
+                incluye: [
+                    'Paradas: Casa Museo Isleña, Letras I LOVE SAI, West View, Calle de las Palmeras, Playa Charquitos y Hoyo Soplador.',
+                    'Desde los 4 años pagan. Los niños menores van cargados.'
+                ],
+                media: []
+            },
+            {
+                nombre: 'Yate Rumba', slug: 'yate-rumba', icono: '🎉', tour: 'Yate Rumba',
+                precio: 'Precio: consultar (por persona)',
+                resumen: 'La discoteca flotante más divertida de la isla: paseo nocturno por la bahía bajo las estrellas.',
+                horarios: 'Encuentro 7:00 pm en el muelle Toninos Marina · Salida 7:30 pm · Regreso 11:00 pm.',
+                incluye: [
+                    'Paseo completo en yate por la bahía.',
+                    'DJ profesional y animador todo el recorrido.',
+                    'Barra libre: cócteles con ron, aguardiente y vodka, refrescos y jugos.',
+                    'Acceso a todas las áreas y pista de baile.'
+                ],
+                noIncluye: 'Alimentación o asados. Cerveza, cócteles con crema o licores importados. Transporte ida y regreso al muelle. Impuesto de muelle ni propinas.',
+                recomendaciones: 'Ropa cómoda y colorida.',
+                media: []
+            },
+            {
+                nombre: 'Carrito Eléctrico', slug: 'carrito-electrico', icono: '🛺', tour: 'Carrito Eléctrico',
+                precio: 'Modelo sencillo: $180.000 · Modelo grande: $210.000',
+                resumen: 'Recorre la isla a tu ritmo: una vuelta completa, parando donde quieras en miradores y playas.',
+                incluye: [
+                    'Hasta 3 personas.',
+                    'No necesita licencia para manejarlo.',
+                    'Horario de 9:00 am a 6:00 pm. Se entrega cargado y se devuelve a las 6:00 pm.'
+                ],
+                media: []
+            },
+            {
+                nombre: 'Moto Eléctrica', slug: 'moto-electrica', icono: '🛵', tour: 'Moto Eléctrica',
+                precio: '$100.000 el día (24 horas: $130.000)',
+                resumen: 'Rápida y ágil, ideal para recorrer la isla a tu ritmo.',
+                incluye: [
+                    'Para 1 o 2 personas.',
+                    'Horario de 9:00 am a 6:00 pm.',
+                    'Se entrega y devuelve tanqueada.'
+                ],
+                media: []
+            },
+            {
+                nombre: 'Mulas', slug: 'mulas', icono: '🛺', tour: 'Mulas',
+                precio: 'De $300.000 a $430.000 por día, según modelo',
+                resumen: 'Ideal para recorrer toda la isla en familia o con amigos.',
+                incluye: [
+                    'Mula pequeña: 2 personas, $300.000 por día.',
+                    'Mula mediana: 3 a 5 personas, $300.000 a $350.000 por día.',
+                    'Mula grande: 3 a 6 personas, $350.000 a $430.000 por día.'
+                ],
+                aclaracion: 'Las tarifas varían según la temporada y la capacidad del vehículo. Requiere licencia de conducción de quien la maneje.',
+                media: [IMG('1IczzEDJm02yjUMV91sbKZjCym9F5JVaF'), IMG('10a8KphG-RoTebKF7wYNUZRiru9k9CWJ9'), IMG('1-yFoO0-6YB5pXXws82Nek73lWMPaJ4JG'), IMG('1BV5h-97SFNa11H_bn1pim9D0tTtea9f0'), IMG('1VqwggC_s-e7eNJZmsdIqKoz452rh1PvM'), IMG('1QxJFrqAIIQN8h5iE9CsLH3wb8Mj_BIjT'), VID('1JIGkKtDCd0OHfPqpQsfCqoy65wUz7bUr')]
+            }
+        ];
+
+        function crearLista(items) {
+            const ul = document.createElement('ul');
+            items.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+            return ul;
+        }
+
+        function crearLinea(texto, clase = 'aclaracion') {
+            const p = document.createElement('p');
+            p.className = clase;
+            p.textContent = texto;
+            return p;
+        }
+
+        function abrirMedia(m) {
+            if (m.tipo === 'video') {
+                const frame = document.getElementById('lightbox-video');
+                frame.src = `https://drive.google.com/file/d/${m.id}/preview`;
+                frame.style.display = 'block';
+                document.getElementById('lightbox-img').style.display = 'none';
+            } else {
+                document.getElementById('lightbox-img').src = `https://drive.google.com/thumbnail?id=${m.id}&sz=w1600`;
+                document.getElementById('lightbox-img').style.display = 'block';
+                document.getElementById('lightbox-video').style.display = 'none';
+            }
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function cerrarFoto() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.getElementById('lightbox-video').src = '';
+        }
+
+        function renderServicios() {
+            const cont = document.getElementById('servicios-list');
+            SERVICIOS.filter((srv) => !window.SERVICIO_SOLO || srv.slug === window.SERVICIO_SOLO).forEach((srv) => {
+                const card = document.createElement('div');
+                card.className = 'service-card service-detail';
+
+                const h3 = document.createElement('h3');
+                h3.textContent = `${srv.icono} ${srv.nombre}`;
+                card.appendChild(h3);
+
+                card.appendChild(crearLinea(srv.precio, 'precio-linea'));
+                if (srv.resumen) card.appendChild(crearLinea(srv.resumen, 'resumen'));
+                if (srv.horarios) card.appendChild(crearLinea(srv.horarios, 'resumen'));
+                if (srv.incluye) card.appendChild(crearLista(srv.incluye));
+                if (srv.restricciones) card.appendChild(crearLinea('Restricciones: ' + srv.restricciones));
+                if (srv.recomendaciones) card.appendChild(crearLinea('Recomendaciones: ' + srv.recomendaciones));
+                if (srv.noIncluye) card.appendChild(crearLinea('No incluye: ' + srv.noIncluye));
+                if (srv.aclaracion) card.appendChild(crearLinea(srv.aclaracion));
+
+                const media = document.createElement('div');
+                media.className = 'service-media';
+                if (!srv.media.length) {
+                    const vacio = document.createElement('span');
+                    vacio.className = 'vacio';
+                    vacio.textContent = 'Fotos y videos próximamente.';
+                    media.appendChild(vacio);
+                }
+                srv.media.forEach((m) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.setAttribute('aria-label', `Ver ${m.tipo === 'video' ? 'video' : 'foto'} de ${srv.nombre}`);
+                    const img = document.createElement('img');
+                    img.src = `https://drive.google.com/thumbnail?id=${m.id}&sz=w400`;
+                    img.alt = `${srv.nombre} - Magil Tour San Andrés`;
+                    img.loading = 'lazy';
+                    b.appendChild(img);
+                    if (m.tipo === 'video') {
+                        const play = document.createElement('span');
+                        play.className = 'play';
+                        play.textContent = '▶';
+                        b.appendChild(play);
+                    }
+                    b.addEventListener('click', () => abrirMedia(m));
+                    media.appendChild(b);
+                });
+                card.appendChild(media);
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn-reservar';
+                btn.textContent = 'Reservar este tour';
+                btn.addEventListener('click', () => abrirReserva(srv.tour));
+                card.appendChild(btn);
+
+                if (!window.SERVICIO_SOLO) {
+                    const ver = document.createElement('a');
+                    ver.href = `servicios/${srv.slug}.html`;
+                    ver.className = 'btn-ver';
+                    ver.textContent = 'Ver página de este servicio';
+                    card.appendChild(ver);
+                }
+
+                cont.appendChild(card);
+            });
+        }
+
+        renderServicios();
+
+        // Subpágina de un solo servicio (servicios/<slug>.html)
+        if (window.SERVICIO_SOLO) {
+            document.body.classList.add('pagina-servicio');
+            const srvActual = SERVICIOS.find((x) => x.slug === window.SERVICIO_SOLO);
+            if (srvActual) {
+                document.title = srvActual.nombre + ' | Magil Tour San Andrés';
+                document.querySelector('#tours .section-title').textContent = srvActual.nombre.toUpperCase();
+            }
+            const volver = document.createElement('a');
+            volver.href = '../index.html#tours';
+            volver.className = 'btn';
+            volver.textContent = 'VER TODOS LOS SERVICIOS';
+            volver.style.cssText = 'display:inline-block;margin-top:30px;';
+            document.getElementById('tours').appendChild(volver);
+        }
+
+        document.getElementById('reserva-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'reserva-modal') cerrarModal();
+        });
+    </script>
+</body>
+</html>
