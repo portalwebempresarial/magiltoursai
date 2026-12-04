@@ -346,6 +346,7 @@
         <p style="font-size: 0.8rem; margin-top: 5px; opacity: 0.6;">Políticas de Reembolso y Cancelación aplicables.</p>
     </footer>
 
+    <script src="../drive.js"></script>
     <script>window.SERVICIO_SOLO = 'combo-buceo-ponton';</script>
     <script>
         const WHATSAPP_NUMBER = '573022596474';
@@ -604,17 +605,22 @@
             document.getElementById('lightbox-video').src = '';
         }
 
-        function renderServicios() {
-            const cont = document.getElementById('servicios-list');
-            SERVICIOS.filter((srv) => !window.SERVICIO_SOLO || srv.slug === window.SERVICIO_SOLO).forEach((srv) => {
-                const card = document.createElement('div');
-                card.className = 'service-card service-detail';
+        function buildCard(srv, live) {
+            const card = document.createElement('div');
+            card.className = 'service-card service-detail';
 
-                const h3 = document.createElement('h3');
-                h3.textContent = `${srv.icono} ${srv.nombre}`;
-                card.appendChild(h3);
+            const h3 = document.createElement('h3');
+            h3.textContent = `${srv.icono} ${srv.nombre}`;
+            card.appendChild(h3);
 
-                card.appendChild(crearLinea(srv.precio, 'precio-linea'));
+            card.appendChild(crearLinea(srv.precio, 'precio-linea'));
+
+            if (live && live.copy) {
+                // Copy tomado de Drive (texto de la carpeta del servicio)
+                live.copy.split(/\n\s*\n/).forEach((parrafo) => {
+                    if (parrafo.trim()) card.appendChild(crearLinea(parrafo.trim(), 'resumen'));
+                });
+            } else {
                 if (srv.resumen) card.appendChild(crearLinea(srv.resumen, 'resumen'));
                 if (srv.horarios) card.appendChild(crearLinea(srv.horarios, 'resumen'));
                 if (srv.incluye) card.appendChild(crearLista(srv.incluye));
@@ -622,51 +628,66 @@
                 if (srv.recomendaciones) card.appendChild(crearLinea('Recomendaciones: ' + srv.recomendaciones));
                 if (srv.noIncluye) card.appendChild(crearLinea('No incluye: ' + srv.noIncluye));
                 if (srv.aclaracion) card.appendChild(crearLinea(srv.aclaracion));
+            }
 
-                const media = document.createElement('div');
-                media.className = 'service-media';
-                if (!srv.media.length) {
-                    const vacio = document.createElement('span');
-                    vacio.className = 'vacio';
-                    vacio.textContent = 'Fotos y videos próximamente.';
-                    media.appendChild(vacio);
+            const lista = live ? live.media : srv.media;
+            const media = document.createElement('div');
+            media.className = 'service-media';
+            if (!lista.length) {
+                const vacio = document.createElement('span');
+                vacio.className = 'vacio';
+                vacio.textContent = 'Fotos y videos próximamente.';
+                media.appendChild(vacio);
+            }
+            lista.forEach((m) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', `Ver ${m.tipo === 'video' ? 'video' : 'foto'} de ${srv.nombre}`);
+                const img = document.createElement('img');
+                img.src = `https://drive.google.com/thumbnail?id=${m.id}&sz=w400`;
+                img.alt = `${srv.nombre} - Magil Tour San Andrés`;
+                img.loading = 'lazy';
+                b.appendChild(img);
+                if (m.tipo === 'video') {
+                    const play = document.createElement('span');
+                    play.className = 'play';
+                    play.textContent = '▶';
+                    b.appendChild(play);
                 }
-                srv.media.forEach((m) => {
-                    const b = document.createElement('button');
-                    b.type = 'button';
-                    b.setAttribute('aria-label', `Ver ${m.tipo === 'video' ? 'video' : 'foto'} de ${srv.nombre}`);
-                    const img = document.createElement('img');
-                    img.src = `https://drive.google.com/thumbnail?id=${m.id}&sz=w400`;
-                    img.alt = `${srv.nombre} - Magil Tour San Andrés`;
-                    img.loading = 'lazy';
-                    b.appendChild(img);
-                    if (m.tipo === 'video') {
-                        const play = document.createElement('span');
-                        play.className = 'play';
-                        play.textContent = '▶';
-                        b.appendChild(play);
-                    }
-                    b.addEventListener('click', () => abrirMedia(m));
-                    media.appendChild(b);
-                });
-                card.appendChild(media);
+                b.addEventListener('click', () => abrirMedia(m));
+                media.appendChild(b);
+            });
+            card.appendChild(media);
 
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'btn-reservar';
-                btn.textContent = 'Reservar este tour';
-                btn.addEventListener('click', () => abrirReserva(srv.tour));
-                card.appendChild(btn);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn-reservar';
+            btn.textContent = 'Reservar este tour';
+            btn.addEventListener('click', () => abrirReserva(srv.tour));
+            card.appendChild(btn);
 
-                if (!window.SERVICIO_SOLO) {
-                    const ver = document.createElement('a');
-                    ver.href = `servicios/${srv.slug}.html`;
-                    ver.className = 'btn-ver';
-                    ver.textContent = 'Ver página de este servicio';
-                    card.appendChild(ver);
-                }
+            if (!window.SERVICIO_SOLO) {
+                const ver = document.createElement('a');
+                ver.href = `servicios/${srv.slug}.html`;
+                ver.className = 'btn-ver';
+                ver.textContent = 'Ver página de este servicio';
+                card.appendChild(ver);
+            }
+            return card;
+        }
 
+        function renderServicios() {
+            const cont = document.getElementById('servicios-list');
+            SERVICIOS.filter((srv) => !window.SERVICIO_SOLO || srv.slug === window.SERVICIO_SOLO).forEach((srv) => {
+                const card = buildCard(srv, null);
                 cont.appendChild(card);
+                if (!drivePuedeLeer()) return;
+                cargarDesdeDrive(srv.slug)
+                    .then((live) => {
+                        // Si la carpeta no tiene nada, se muestra "próximamente" igual que antes
+                        card.replaceWith(buildCard(srv, live));
+                    })
+                    .catch(() => { /* se queda el contenido de respaldo */ });
             });
         }
 
