@@ -121,6 +121,9 @@
         .service-media .play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.6rem; background: rgba(0,0,0,0.25); }
         .service-media .vacio { grid-column: 1 / -1; font-size: 0.85rem; color: #5b6d82; }
         .lightbox iframe { width: min(95vw, 900px); height: min(70vh, 506px); border: none; border-radius: 14px; background: #000; }
+.service-card .btn-ver { display: inline-block; margin-top: 10px; margin-left: 8px; color: var(--azul-profundo); font-weight: 800; text-decoration: underline; }
+        .pagina-servicio .bento-grid, .pagina-servicio .hero, .pagina-servicio .how-to-book { display: none !important; }
+        .pagina-servicio .services-list { grid-template-columns: minmax(280px, 620px); justify-content: center; }
         .price-tag {
             background: var(--amarillo-boton); color: #000; padding: 6px 12px;
             border-radius: 10px; font-weight: 800; font-size: 0.85rem;
@@ -429,7 +432,7 @@
 
         const SERVICIOS = [
             {
-                nombre: 'Pontón Exclusivo', icono: '🛥️', tour: 'Pontón Exclusivo',
+                nombre: 'Pontón Exclusivo', slug: 'ponton-exclusivo', icono: '🛥️', tour: 'Pontón Exclusivo',
                 precio: 'Precio: consultar',
                 resumen: 'Súper paseo en pontón por el mar de los 7 colores. Duración de 6 a 7 horas, con 14 o 15 cupos por salida.',
                 incluye: [
@@ -442,7 +445,7 @@
                 media: [IMG('1Gb-VzEHnMPq6x-b5v1MIREjk7Sl6vW8C'), IMG('1BtlJKg6Lqdvst41T47uB4TVtnS3qz6DU'), VID('1SMkJ3CjQbDBmpQylxQJr0rDCMd5VLiA-'), VID('14ORHzG08W0VXW2IRVc-fGOvO6YG3wBmu')]
             },
             {
-                nombre: 'Amanecer en el Mar', icono: '🌅', tour: 'Amanecer en el Mar',
+                nombre: 'Amanecer en el Mar', slug: 'amanecer-en-el-mar', icono: '🌅', tour: 'Amanecer en el Mar',
                 precio: 'Velero $180.000 · Pontón $130.000 · Lancha $110.000 (por persona)',
                 resumen: 'Todos los días, de 5:00 a 8:30 am. Snorkel detrás del Acuario, con peces, corales, anémonas, rayas y tiburones.',
                 incluye: [
@@ -454,7 +457,7 @@
                 media: []
             },
             {
-                nombre: 'Mini curso de Buceo', icono: '🤿', tour: 'Buceo en San Andrés',
+                nombre: 'Mini curso de Buceo', slug: 'mini-curso-buceo', icono: '🤿', tour: 'Buceo en San Andrés',
                 precio: '$100.000 por persona (incluye transporte de ida y regreso desde tu hotel)',
                 resumen: 'Sin experiencia previa. Duración total de 3 horas y 30 minutos. Salidas: 8:00 am, 11:00 am y 1:30 pm.',
                 incluye: [
@@ -470,7 +473,7 @@
                 media: [VID('1ztvxis3z_qk1-oXhYmq5BK_VXzsqi7cy')]
             },
             {
-                nombre: 'Combo Buceo + Pontón', icono: '🌊', tour: 'Combo Buceo + Pontón',
+                nombre: 'Combo Buceo + Pontón', slug: 'combo-buceo-ponton', icono: '🌊', tour: 'Combo Buceo + Pontón',
                 precio: 'Precio: consultar',
                 resumen: '¡Dos experiencias en un solo día! Teoría, plática, equipo completo e inmersión, más pontón colectivo. Todo incluido.',
                 incluye: [
@@ -481,7 +484,7 @@
                 media: []
             },
             {
-                nombre: 'Combo Buceo + Parasail', icono: '🪂', tour: 'Combo Buceo + Parasail',
+                nombre: 'Combo Buceo + Parasail', slug: 'combo-buceo-parasail', icono: '🪂', tour: 'Combo Buceo + Parasail',
                 precio: 'Precio: consultar',
                 resumen: 'Buceo y parasail en el mar de los 7 colores. Duración total aproximada de 3 horas y 30 minutos.',
                 incluye: [
@@ -492,7 +495,7 @@
                 media: [IMG('1IJXD7gNdRcLFv-kLWa1jarxA9byuIQLY')]
             },
             {
-                nombre: 'Súper Combo 4 actividades', icono: '🌴', tour: 'Súper Combo 4 actividades',
+                nombre: 'Súper Combo 4 actividades', slug: 'super-combo-4-actividades', icono: '🌴', tour: 'Súper Combo 4 actividades',
                 precio: 'Precio: consultar',
                 resumen: 'Cuatro experiencias inolvidables en el mar de los 7 colores.',
                 incluye: [
@@ -504,7 +507,7 @@
                 media: [IMG('1p10S62U-lBBQheudpj0Uc4JFXQ8Ny4df')]
             },
             {
-                nombre: 'Parasail', icono: '🪂', tour: 'Parasail',
+                nombre: 'Parasail', slug: 'parasail', icono: '🪂', tour: 'Parasail',
                 precio: 'Precio: consultar',
                 resumen: 'Vuela sobre el mar de los 7 colores con equipo de seguridad y personal especializado. Vuelo de 15 a 20 minutos; duración total de unas 2 horas.',
                 horarios: 'Horarios: 9:00 am, 11:00 am, 2:00 pm y 4:00 pm.',
@@ -519,7 +522,7 @@
                 media: [VID('1l4AVAT_hSa_Cz2aDOftFpxRT_4klIBP8')]
             },
             {
-                nombre: 'Chiva', icono: '🚌', tour: 'Chiva',
+                nombre: 'Chiva', slug: 'chiva', icono: '🚌', tour: 'Chiva',
                 precio: 'Tarifa del tour: consultar. Entradas por persona en cada parada.',
                 resumen: 'Recorrido lleno de alegría, música y cultura isleña a bordo de una chiva típica, con guía local. Duración aproximada de 3 horas y 45 minutos. Salidas a las 9:00 am o 2:00 pm.',
                 incluye: [
@@ -532,7 +535,7 @@
                 media: []
             },
             {
-                nombre: 'Trensito', icono: '🚂', tour: 'Trensito',
+                nombre: 'Trensito', slug: 'trensito', icono: '🚂', tour: 'Trensito',
                 precio: '$75.000 por persona',
                 resumen: 'Recorrido por la isla en tren turístico, con paradas en los atractivos más representativos. Ideal para toda la familia.',
                 horarios: 'Salidas: 9:00 am (regreso 1:00 pm) y 2:30 pm (regreso 6:30 pm).',
@@ -543,7 +546,7 @@
                 media: []
             },
             {
-                nombre: 'Yate Rumba', icono: '🎉', tour: 'Yate Rumba',
+                nombre: 'Yate Rumba', slug: 'yate-rumba', icono: '🎉', tour: 'Yate Rumba',
                 precio: 'Precio: consultar (por persona)',
                 resumen: 'La discoteca flotante más divertida de la isla: paseo nocturno por la bahía bajo las estrellas.',
                 horarios: 'Encuentro 7:00 pm en el muelle Toninos Marina · Salida 7:30 pm · Regreso 11:00 pm.',
@@ -558,7 +561,7 @@
                 media: []
             },
             {
-                nombre: 'Carrito Eléctrico', icono: '🛺', tour: 'Carrito Eléctrico',
+                nombre: 'Carrito Eléctrico', slug: 'carrito-electrico', icono: '🛺', tour: 'Carrito Eléctrico',
                 precio: 'Modelo sencillo: $180.000 · Modelo grande: $210.000',
                 resumen: 'Recorre la isla a tu ritmo: una vuelta completa, parando donde quieras en miradores y playas.',
                 incluye: [
@@ -569,7 +572,7 @@
                 media: []
             },
             {
-                nombre: 'Moto Eléctrica', icono: '🛵', tour: 'Moto Eléctrica',
+                nombre: 'Moto Eléctrica', slug: 'moto-electrica', icono: '🛵', tour: 'Moto Eléctrica',
                 precio: '$100.000 el día (24 horas: $130.000)',
                 resumen: 'Rápida y ágil, ideal para recorrer la isla a tu ritmo.',
                 incluye: [
@@ -580,7 +583,7 @@
                 media: []
             },
             {
-                nombre: 'Mulas', icono: '🛺', tour: 'Mulas',
+                nombre: 'Mulas', slug: 'mulas', icono: '🛺', tour: 'Mulas',
                 precio: 'De $300.000 a $430.000 por día, según modelo',
                 resumen: 'Ideal para recorrer toda la isla en familia o con amigos.',
                 incluye: [
@@ -627,7 +630,7 @@
 
         function renderServicios() {
             const cont = document.getElementById('servicios-list');
-            SERVICIOS.forEach((srv) => {
+            SERVICIOS.filter((srv) => !window.SERVICIO_SOLO || srv.slug === window.SERVICIO_SOLO).forEach((srv) => {
                 const card = document.createElement('div');
                 card.className = 'service-card service-detail';
 
@@ -679,11 +682,35 @@
                 btn.addEventListener('click', () => abrirReserva(srv.tour));
                 card.appendChild(btn);
 
+                if (!window.SERVICIO_SOLO) {
+                    const ver = document.createElement('a');
+                    ver.href = `servicios/${srv.slug}.html`;
+                    ver.className = 'btn-ver';
+                    ver.textContent = 'Ver página de este servicio';
+                    card.appendChild(ver);
+                }
+
                 cont.appendChild(card);
             });
         }
 
         renderServicios();
+
+        // Subpágina de un solo servicio (servicios/<slug>.html)
+        if (window.SERVICIO_SOLO) {
+            document.body.classList.add('pagina-servicio');
+            const srvActual = SERVICIOS.find((x) => x.slug === window.SERVICIO_SOLO);
+            if (srvActual) {
+                document.title = srvActual.nombre + ' | Magil Tour San Andrés';
+                document.querySelector('#tours .section-title').textContent = srvActual.nombre.toUpperCase();
+            }
+            const volver = document.createElement('a');
+            volver.href = '../index.html#tours';
+            volver.className = 'btn';
+            volver.textContent = 'VER TODOS LOS SERVICIOS';
+            volver.style.cssText = 'display:inline-block;margin-top:30px;';
+            document.getElementById('tours').appendChild(volver);
+        }
 
         document.getElementById('reserva-modal').addEventListener('click', (e) => {
             if (e.target.id === 'reserva-modal') cerrarModal();
