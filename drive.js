@@ -1,7 +1,7 @@
 // Configuración de Drive en vivo para Magil Tour.
 // Edita SOLO este archivo: pega tu API key y, si creas carpetas nuevas, agrégalas en CARPETAS_POR_SERVICIO.
 // Pega aquí tu API key de Google (Drive API), restringida a portalwebempresarial.github.io.
-const DRIVE_API_KEY = 'PEGA_AQUI_TU_API_KEY';
+const DRIVE_API_KEY = 'AIzaSyCFQSTCX4zDI6A-byR_8ABkTaXTPVYvVD0';
 const DRIVE_ROOT_ID = '1vf_a5l4i7Kyzm7u6sjENvHDtoCJ5GbLp';
 // Nombre de la(s) subcarpeta(s) de Drive para cada servicio (deben llamarse igual).
 const CARPETAS_POR_SERVICIO = {
