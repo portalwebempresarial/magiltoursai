@@ -17,7 +17,8 @@ const CARPETAS_POR_SERVICIO = {
     'yate-rumba': ['yate rumba'],
     'carrito-electrico': ['carrito electrico'],
     'moto-electrica': ['moto electrica'],
-    'mulas': ['mulas']
+    'mulas': ['mulas'],
+    'johnny-cay-acuario': ['Jony Cai', 'Johnny Cay']
 };
 
 const drivePuedeLeer = () => DRIVE_API_KEY && !DRIVE_API_KEY.startsWith('PEGA_AQUI');
